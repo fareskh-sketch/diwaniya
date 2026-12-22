@@ -4474,7 +4474,8 @@ CATS.push(
 {n:'الخليج',e:'🌊',q:[['ما عاصمة قطر؟','الدوحة'],['ما عاصمة الكويت؟','مدينة الكويت'],['ما عاصمة البحرين؟','المنامة'],['ما عاصمة سلطنة عُمان؟','مسقط'],['كم عدد دول مجلس التعاون الخليجي؟','6'],['وش اسم الجسر اللي يربط السعودية بالبحرين؟','جسر الملك فهد']]});
 CATS.forEach(c=>{c.pool=c.q.map((q,i)=>[q[0],q[1],VAL[i]]).concat(c.x||[])});
 /* كل لعبة جديدة تسحب أسئلة مختلفة من المخزون */
-const sjPickQs=()=>CATS.forEach(c=>{c.q=[200,400,600].flatMap(v=>freshOrder(shuf0(c.pool.filter(z=>z[2]===v))).slice(0,2)).map(z=>[z[0],z[1],z[3]])});
+/* fares 12-22: الأسئلة أصعب شوي: خانة 200 تاخذ من المتوسط، 400 نص متوسط ونص صعب، 600 صعب */
+const sjPickQs=()=>CATS.forEach(c=>{const L=v=>freshOrder(shuf0(c.pool.filter(z=>z[2]===v)));const a2=L(200),a4=L(400),a6=L(600);const tk=(n,...ar)=>{const o=[];for(const r of ar)while(o.length<n&&r.length)o.push(r.shift());return o};const q6=tk(2,a6,a4),q4=[...tk(1,a6),...[]];q4.push(...tk(2-q4.length,a4,a6,a2));const q2=tk(2,a4,a2,a6);c.q=[...q2,...q4,...q6].map(z=>[z[0],z[1],z[3]])});
 QUICK.push(['كم ضلع للمثلث؟','3'],['وش عاصمة الأردن؟','عمّان'],['وش اسم صغير البقرة؟','العجل'],['9 × 9 = ؟','81'],['وش أبرد قارة؟','القارة القطبية الجنوبية'],['كم لاعب لكل فريق داخل ملعب الهوكي على الجليد؟','6'],
   ['وش عملة الإمارات؟','الدرهم'],['وش لون الياقوت؟','أحمر'],['100 ÷ 4 = ؟','25'],['وش أصغر كوكب في المجموعة الشمسية؟','عطارد'],['وش عاصمة اليونان؟','أثينا'],['كم سنة في الألفية؟','1000'],
   ['وش العضو اللي يتنفس فيه الإنسان؟','الرئة'],['وش اسم بيت الطير؟','العش'],['وش أكبر دولة عربية سكاناً؟','مصر'],['كم ثانية في الساعة؟','3600'],['وش اسم صغير الضفدع؟','الشرغوف'],['وش اللغة الرسمية في المكسيك؟','الإسبانية']);
@@ -6395,7 +6396,7 @@ A.jdClose=()=>{document.querySelectorAll('.jdov').forEach(o=>o.remove())};
 addEventListener('keydown',e=>{if(e.key==='Escape')A.jdClose()});
 JK.forEach(k=>{const r=R[k];if(!r)return;R[k]=(...a)=>{const v=r(...a);const top=app.querySelector('.top');if(top&&JK.includes(cur)&&!top.querySelector('.jdb')){const hb=top.querySelector('.howb'),sp=document.createElement('span');sp.className='jdw';sp.innerHTML='<button class="jdb" data-act="jdOpen">📱 حكم بالجوال</button>';if(hb){hb.replaceWith(sp);sp.appendChild(hb)}else top.appendChild(sp)}jUI();let on=0;try{on=localStorage.getItem('dw-jon')==='1'}catch(e){}if(on)jConnect();setTimeout(()=>jSync(),0);return v}});
 const h0=A.home;A.home=(...a)=>{const v=h0(...a);setTimeout(()=>jSync(),0);return v};
-window.__jd=J;window.__dwA=A;},60);
+window.__jd=J;window.__dwA=A;window.__dwC=()=>CATS;},60);
 /* سين جيم تبقى محفوظة حتى لو سكّرتوا الصفحة (2026-12-22) */
 setTimeout(()=>{const K='dw-sjsave';
 const save=()=>{try{if(cur==='sj'&&SJ&&SJ.ph!=='pick')localStorage.setItem(K,JSON.stringify({SJ,sc:(S.sc.sj||[0,0]).slice(),t:Date.now()}))}catch(e){}};
