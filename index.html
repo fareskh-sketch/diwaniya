@@ -6408,7 +6408,7 @@ A.jdClose=()=>{document.querySelectorAll('.jdov').forEach(o=>o.remove())};
 addEventListener('keydown',e=>{if(e.key==='Escape')A.jdClose()});
 JK.forEach(k=>{const r=R[k];if(!r)return;R[k]=(...a)=>{const v=r(...a);const top=app.querySelector('.top');if(top&&JK.includes(cur)&&!top.querySelector('.jdb')){const hb=top.querySelector('.howb'),sp=document.createElement('span');sp.className='jdw';sp.innerHTML='<button class="jdb" data-act="jdOpen">📱 حكم بالجوال</button>';if(hb){hb.replaceWith(sp);sp.appendChild(hb)}else top.appendChild(sp)}jUI();let on=0;try{on=localStorage.getItem('dw-jon')==='1'}catch(e){}if(on)jConnect();setTimeout(()=>jSync(),0);return v}});
 const h0=A.home;A.home=(...a)=>{const v=h0(...a);setTimeout(()=>jSync(),0);return v};
-{let jt=0;window.__jdSync=()=>{clearTimeout(jt);jt=setTimeout(()=>jSync(),60)}}window.__jd=J;window.__dwA=A;window.__dwC=()=>CATS;},60);
+{let jt=0;window.__jdSync=()=>{clearTimeout(jt);jt=setTimeout(()=>jSync(),60)}}window.__jd=J;window.__dwA=A;window.__dwC=()=>CATS;window.__dwT=()=>extLists();},60);
 /* سين جيم تبقى محفوظة حتى لو سكّرتوا الصفحة (2026-12-22) */
 setTimeout(()=>{const K='dw-sjsave';
 const save=()=>{try{if(cur==='sj'&&SJ&&SJ.ph!=='pick')localStorage.setItem(K,JSON.stringify({SJ,sc:(S.sc.sj||[0,0]).slice(),t:Date.now()}))}catch(e){}};
