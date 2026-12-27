@@ -112,7 +112,7 @@ const draw=()=>{if(MODE==='setup'){$('#app').innerHTML=setupH();conn();return}if
    <label>عدّل النتيجة</label>${[0,1].map(i=>`<div class="row"><b style="align-self:center">${N(i)}: ${s.sc[i]}</b><button class="btn gh" data-a="adj" data-t="${i}" data-v="-100">−100</button><button class="btn gh" data-a="adj" data-t="${i}" data-v="100">+100</button></div>`).join('')}
    <div class="row"><button class="btn gh" data-a="zero">صفّر النتيجة</button></div></details>`;
   $('#app').innerHTML=h;conn()};
-const start=()=>{got=1;if(!S){MODE='setup';SEL=[]}draw()};
+const start=()=>{got=1;if(!S){MODE='setup';SEL=['استبيان']}draw()};
 C=mqtt.connect(DWBK[+DWH[1]||0]||DWBK[0],{connectTimeout:8000,reconnectPeriod:3000});
 C.on('connect',()=>{C.subscribe([T+'tv',T+'state']);C.publish(T+'judge','hi');setTimeout(()=>{if(!got)start()},1500)});
 C.on('message',(t,m)=>{if(t===T+'tv'){tvSeen=Date.now();conn();if(S)send();return}

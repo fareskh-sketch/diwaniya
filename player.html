@@ -1,0 +1,294 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ديوانية · جوالك</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Reem+Kufi:wght@600;700&family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#f3ead8;color:#1d1412;font-family:'Readex Pro',Tajawal,system-ui,sans-serif;padding:12px 12px 40px}
+button,input{font:inherit}
+.wrap{max-width:520px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#1d1412;color:#e0a526;margin:-12px -12px 0;padding:12px 14px;border-bottom:8px solid transparent;border-image:repeating-linear-gradient(90deg,#8c1c1f 0 14px,#f3ead8 14px 18px,#1d1d1d 18px 32px,#e0a526 32px 36px) 8}.top b{font-size:20px;font-weight:900}
+.conn{font-size:13px;font-weight:800;padding:5px 12px;border-radius:99px;background:#f4b40033;color:#7a5a00}.conn.on{background:#2e9e4f22;color:#1f7a3a}
+.card{background:#fffaf0;border:3px solid #1d1412;border-radius:20px;padding:16px;margin-top:14px;box-shadow:5px 5px 0 #1d1412;text-align:center}
+.card h2{margin:4px 0 8px;font-size:24px}.card p{margin:6px 0}
+.mut{color:#6b6872;font-size:14px}
+input[type=text]{width:100%;font-size:20px;padding:12px;border-radius:14px;border:2px solid #ddd;text-align:center}
+.btn{border:3px solid #1d1412;border-radius:14px;padding:12px 16px;font-weight:900;min-height:50px;background:#1d1412;color:#f3ead8;cursor:pointer;font-size:18px}
+.btn.big{width:100%;font-size:22px;min-height:62px;margin-top:8px}.btn.go{background:#2e9e4f}.btn.no{background:#e2482d}.btn.gh{background:#fffaf0;color:#1d1412}.btn.yl{background:#e0a526;color:#1d1412}
+.btn.t0{background:#e2482d}.btn.t1{background:#2563d9}.btn.on{outline:4px solid #f4b400}
+.btn:disabled{opacity:.35}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0}.row .btn{flex:1}
+.role{font-size:44px;font-weight:900;margin:10px 0}.role.mf{color:#e2482d}
+.hide{background:#1d1412;color:#fff;border-radius:20px;padding:40px 16px;font-size:22px;font-weight:900;cursor:pointer}
+.big{font-size:30px;font-weight:900}
+.q{font-size:26px;font-weight:900;color:#e2482d}
+.keys{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.keys button{min-height:48px;border-radius:12px;border:0;background:#1f2a44;color:#fff;font-size:22px;font-weight:900}
+.keys button.on{background:#f4b400;color:#17171c}.keys button:disabled{background:#ddd;color:#aaa}
+.clock{font-size:46px;font-weight:900}.clock.low{color:#e2482d}
+.fld{display:block;text-align:start;margin:8px 0;font-weight:800}.fld input{margin-top:4px;text-align:start}
+.vote{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.vote .btn{min-height:56px}
+.bzb{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;border:8px solid #1d1412;background:#8c1c1f;color:#fff;font-size:44px;font-weight:900;box-shadow:0 10px 0 #1d1412;margin:14px auto;display:grid;place-items:center}.bzb:active{transform:translateY(8px);box-shadow:0 2px 0 #1d1412}.bzb:disabled{background:#999}
+#pc{width:100%;aspect-ratio:1;background:#fff;border:3px solid #1d1412;border-radius:16px;touch-action:none;display:block}
+.cols,.wds{display:flex;gap:6px;justify-content:center;margin:8px 0;flex-wrap:wrap}.cols button{width:36px;height:36px;border-radius:50%;border:3px solid #2a141055}.cols button.on,.wds button.on{outline:4px solid #e0a526}
+.wds button{border:2px solid #1d1412;background:#fff;border-radius:12px;padding:4px 12px;font-weight:900}
+.word{font-size:34px;font-weight:900;color:#8c1c1f}
+.pts{font-size:13px;font-weight:900;background:#e0a526;color:#1d1412;padding:4px 10px;border-radius:99px}
+.letter{display:inline-grid;place-items:center;width:80px;height:80px;border-radius:20px;background:#f4b400;font-size:50px;font-weight:900}
+.rmc{border-color:#e0a526}.rmg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.rmg .btn{font-size:16px;padding:10px 8px;min-height:48px}.btn.sm{font-size:14px;padding:6px 12px;min-height:36px}.vrb h2{margin:0 0 8px}.vrr{display:grid;grid-template-columns:minmax(70px,30%) 1fr 26px;gap:8px;align-items:center;margin:6px 0;font-size:16px}.vrt{height:24px;display:flex}.vrt i{display:block;height:100%;border-radius:99px;background:#e9dcc3}.vrt i.hi{background:#8c1c1f}.vrr em{font-style:normal;font-weight:900}.vra{font-size:14px;color:#6e5040;line-height:1.7}.vrk{display:grid;grid-template-columns:36px 1fr auto;gap:8px;align-items:center;padding:8px 0;border-bottom:2px dashed #2a141022;font-size:18px}.vrk .n{width:32px;height:32px;border-radius:50%;background:#e9dcc3;display:grid;place-items:center;font-weight:900}.vrk em{font-style:normal;font-weight:900;font-size:22px}.vrk small{color:#8c1c1f;font-size:14px}.you{background:#8c1c1f;color:#fff;border-radius:99px;padding:0 8px;font-size:13px}
+h1,h2,h3,.brand{font-family:Lalezar,'Reem Kufi',Cairo,sans-serif;font-weight:700}
+h1,h2,h3,.brand{font-weight:400!important;font-synthesis:none}
+</style></head><body><div class="wrap" id="app"><p style="text-align:center;margin-top:30vh">يتصل…</p></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
+<script>
+const DWH=decodeURIComponent(location.hash.slice(1)).split('|'),DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+const T='dwn/'+DWH[0]+'/',$=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let id=null,name='';try{id=localStorage.getItem('dw-pid');name=localStorage.getItem('dw-name')||''}catch(e){}
+if(!id||!/^[a-z0-9]{8}$/.test(id)){id=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>'abcdefghjkmnpqrstuvwxyz23456789'[b%31]).join('');try{localStorage.setItem('dw-pid',id)}catch(e){}}
+let S=null,P={},C=null,dv={},pts0=0,tvSeen=0,shown=0,draft={},lastRound='',sentStop=0;
+const me=()=>S&&S.P?S.P.find(p=>p.id===id):null;
+const send=(o)=>{if(C&&C.connected)C.publish(T+'in',JSON.stringify(Object.assign({id,name},o)),{qos:1})};
+const join=()=>{if(name)send({t:'join'})};
+const conn=()=>{const e=$('#conn');if(!e)return;const on=C&&C.connected,tv=Date.now()-tvSeen<12000;e.className='conn '+(on&&tv?'on':'');e.textContent=!on?'يتصل…':tv?'متصل ✓':'الشاشة مو متصلة'};
+const left=t=>Math.max(0,Math.ceil((t-(Date.now()+(S.off||0)))/1000));
+const vib=()=>{try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const d=b.dataset;vib();
+  if(d.a==='name'){const v=($('#nm').value||'').trim().slice(0,16);if(!v)return;name=v;try{localStorage.setItem('dw-name',v)}catch(e){}join();draw()}
+  else if(d.a==='rename'){name='';draw()}
+  else if(d.a==='team')send({t:'team',v:+d.v});
+  else if(d.a==='bidder')send({t:'bidder',v:+d.v});
+  else if(d.a==='bid')send({t:'bid',v:+d.v});
+  else if(d.a==='call')send({t:'call'});
+  else if(d.a==='reveal'){shown=1;draw()}
+  else if(d.a==='hidebs'){shown=0;draw()}
+  else if(d.a==='zl'){draft.zl=d.v;draw()}
+  else if(d.a==='zsend'){const w=($('#zw').value||'').trim();if(!draft.zl||!w)return;send({t:'zq',l:draft.zl,w:w.slice(0,30)});draft.zl='';draft.zsent=S.zq&&S.zq.turnN}
+  else if(d.a==='hostme'){send({t:'host'});dv.rmo=1}
+  else if(d.a==='hostoff'){send({t:'host',v:0})}
+  else if(d.a==='rmt'){dv.rmo=dv.rmo?0:1;draw()}
+  else if(d.a==='rmx'){send({t:'rmx',i:+d.i,k:d.k})}
+  else if(d.a==='lnext'){const e=$('#lq');send({t:'lnext',q:e?(e.value||'').trim().slice(0,90):''})}
+  else if(d.a==='wbgo'){send({t:'wbgo'})}
+  else if(d.a==='wbr'){if(!P.wb)return;send({t:'wbr',v:+d.v,i:P.wb.i});dv.wbl=P.wb.i}
+  else if(d.a==='wbb'){if(!P.wb)return;send({t:'wbb',i:P.wb.i});dv.wbb=P.wb.i;draw()}
+  else if(d.a==='tlw'){const w=($('#tlw').value||'').trim();if(!w)return;send({t:'tls',r:S.tl.r,n:S.tl.n,v:w.slice(0,60)});dv.tls=S.tl.n+'|'+S.tl.r;dv.tlw=w;draw()}
+  else if(d.a==='tld'){if(!LS.length)return;send({t:'tls',r:S.tl.r,n:S.tl.n,v:LS.map(z=>({c:z.c,w:z.w,p:z.p.length>1600?z.p.filter((_,i)=>i%4<2).slice(0,1600):z.p})).slice(0,80)});dv.tls=S.tl.n+'|'+S.tl.r;dv.tlw='';draw()}
+  else if(d.a==='kza'){const w=($('#kzw').value||'').trim();if(!w)return;send({t:'kza',v:w.slice(0,40)});dv.kz=S.kz.n;dv.kzw=w;draw()}
+  else if(d.a==='kzp'){send({t:'kzp',v:+d.v});dv.kzp=S.kz.n;dv.kzpv=+d.v;draw()}
+  else if(d.a==='bsv'){send({t:'bsv',v:d.v});dv.bs=S.bs.round;draw()}
+  else if(d.a==='bsg'){send({t:'bsg',v:d.v});dv.bsg=S.bs.round;draw()}
+  else if(d.a==='mda'){const w=($('#mdw').value||'').trim();if(!w)return;send({t:'mda',v:w.slice(0,30)});dv.md=S.sh.r;dv.mdw=w;draw()}
+  else if(d.a==='nqp'){send({t:'nqp',v:+d.v});dv.nqp=S.sh.r;dv.nqv=+d.v;draw()}
+  else if(d.a==='bl'){const k=+d.k,dl=+d.v;dv.bl=dv.bl&&dv.blr===S.sh.r+S.g+S.sh.seg?dv.bl:[0,0,0,0,0,0,0];dv.blr=S.sh.r+S.g+S.sh.seg;const tot=dv.bl.reduce((a,c)=>a+c,0);if(dl>0&&tot>=10)return;dv.bl[k]=Math.max(0,dv.bl[k]+dl);draw()}
+  else if(d.a==='nqd'){if((dv.bl||[]).reduce((a,c)=>a+c,0)!==10)return;send({t:'nqd',v:dv.bl.slice(0,5)});dv.nqd=S.sh.r;draw()}
+  else if(d.a==='wzd'){if((dv.bl||[]).reduce((a,c)=>a+c,0)!==10)return;send({t:'wzd',v:dv.bl.slice(0,7)});dv.wzd=S.sh.r;draw()}
+  else if(d.a==='cho'||d.a==='chs'){send({t:d.a})}
+  else if(d.a==='lta'){const w=($('#ltw').value||'').trim();if(!w)return;send({t:'lta',v:w.slice(0,40)});dv.lt=S.lt.round;dv.ltw=w;draw()}
+  else if(d.a==='ltv'){send({t:'ltv',v:d.v});dv.ltv=S.lt.round;draw()}
+  else if(d.a==='smd'){send({t:'smd',k:+d.k})}
+  else if(d.a==='smp'){dv.smp=d.v;draw()}
+  else if(d.a==='smc'){const w=($('#smw').value||'').trim();if(!w||!dv.smp)return;send({t:'smc',v:dv.smp,w:w.slice(0,30)});dv.smp='';draw()}
+  else if(d.a==='qpa'){const w=($('#qpw').value||'').trim();if(!w)return;send({t:'qpa',v:w.slice(0,60)});dv.qp=S.qp.n;dv.qpw=w;draw()}
+  else if(d.a==='qpv'){send({t:'qpv',v:+d.v});dv.qpv=S.qp.n;dv.qpvv=+d.v;draw()}
+  else if(d.a==='wka'){send({t:'wka',v:+d.v});dv.wka=S.wk.n;dv.wkav=+d.v;draw()}
+  else if(d.a==='wkg'){send({t:'wkg',v:+d.v});dv.wkg=S.wk.n;dv.wkgv=+d.v;draw()}
+  else if(d.a==='wyv'){send({t:'wyv',v:+d.v});dv.wy=S.wy.i;dv.wyc=+d.v;draw()}
+  else if(d.a==='mnv'){send({t:'mnv',v:d.v});dv.mn=S.mn.i;draw()}
+  else if(d.a==='tka'){const w=($('#tkw').value||'').trim();if(!w)return;send({t:'tka',v:w.slice(0,30)});dv.tk=S.tk.i+'|'+S.tk.q;dv.tkw=w;draw()}
+  else if(d.a==='bz'){send({t:'bz'})}
+  else if(d.a==='tfv'){send({t:'tfv',v:+d.v});dv.tf=S.tf.i+'|'+S.tf.q;dv.tfv=+d.v;draw()}
+  else if(d.a==='drg'){const i=$('#drw'),w=(i.value||'').trim();if(!w)return;send({t:'drg',v:w.slice(0,30)});i.value='';i.focus()}
+  else if(d.a==='dcol'){pen.c=d.v;document.querySelectorAll('.cols button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))}
+  else if(d.a==='dw'){pen.w=+d.v;if(+d.v===30)pen.c='#ffffff';else if(pen.c==='#ffffff')pen.c='#1d1412';document.querySelectorAll('.wds button').forEach(b=>b.classList.toggle('on',b.dataset.v===d.v))}
+  else if(d.a==='tlclr'){LS=[];paint()}
+  else if(d.a==='dclr'){LS=[];paint();send({t:'drc'})}
+  else if(d.a==='ahstop'){saveAH();send({t:'ah',a:draft.ah||{},stop:1});sentStop=1;draw()}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='drw'){e.preventDefault();$('[data-a=drg]').click()}if(e.key==='Enter'&&e.target.id==='mdw'){e.preventDefault();$('[data-a=mda]').click()}if(e.key==='Enter'&&e.target.id==='ltw'){e.preventDefault();$('[data-a=lta]').click()}if(e.key==='Enter'&&e.target.id==='tlw'){e.preventDefault();$('[data-a=tlw]').click()}if(e.key==='Enter'&&e.target.id==='kzw'){e.preventDefault();$('[data-a=kza]').click()}if(e.key==='Enter'&&e.target.id==='tkw'){e.preventDefault();$('[data-a=tka]').click()}});
+document.addEventListener('input',e=>{if(e.target.dataset.ah!==undefined){draft.ah=draft.ah||{};draft.ah[e.target.dataset.ah]=e.target.value.slice(0,24)}});
+
+let pen={c:'#1d1412',w:6},LS=[],cur=null,buf=[],newS=0,drRound=-1;
+const COLS=['#1d1412','#8c1c1f','#2563d9','#2e9e4f','#e0a526','#8e44ad','#ff7a00','#ffffff'];
+const paint=()=>{const c=$('#pc');if(!c)return;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);LS.forEach(s=>seg(x,c,s,0))};
+const seg=(x,c,s,from)=>{x.strokeStyle=s.c;x.lineWidth=s.w*c.width/500;x.lineCap='round';x.lineJoin='round';x.beginPath();const p=s.p;let st=Math.max(0,from-2);for(let i=st;i<p.length;i+=2){const px=p[i]*c.width/1000,py=p[i+1]*c.height/1000;i===st?x.moveTo(px,py):x.lineTo(px,py)}if(p.length-st===2)x.lineTo(p[st]*c.width/1000+.1,p[st+1]*c.height/1000);x.stroke()};
+const flush=()=>{if(!buf.length)return;send2({t:'drs',s:buf,n:newS,c:cur?cur.c:pen.c,w:cur?cur.w:pen.w});buf=[];newS=0};
+const send2=o=>{if(C&&C.connected)C.publish(T+'in',JSON.stringify(Object.assign({id,name},o)),{qos:0})};
+setInterval(flush,90);
+const bindPad=()=>{const c=$('#pc');if(!c||c.dataset.b)return;c.dataset.b=1;paint();
+  const pt=e=>{const r=c.getBoundingClientRect();return [Math.round((e.clientX-r.left)/r.width*1000),Math.round((e.clientY-r.top)/r.height*1000)]};
+  c.addEventListener('pointerdown',e=>{e.preventDefault();c.setPointerCapture(e.pointerId);flush();const p=pt(e);cur={c:pen.c,w:pen.w,p:[...p]};LS.push(cur);newS=1;buf.push(...p);seg(c.getContext('2d'),c,cur,0)});
+  c.addEventListener('pointermove',e=>{if(!cur)return;e.preventDefault();const p=pt(e);const n=cur.p.length;cur.p.push(...p);buf.push(...p);seg(c.getContext('2d'),c,cur,n)});
+  const up=()=>{if(cur){flush();cur=null}};c.addEventListener('pointerup',up);c.addEventListener('pointercancel',up)};
+const saveAH=()=>{document.querySelectorAll('[data-ah]').forEach(i=>{draft.ah=draft.ah||{};draft.ah[i.dataset.ah]=i.value.slice(0,24)})};
+const teamRow=m=>`<div class="row">${[0,1].map(t=>`<button class="btn t${t} ${m&&m.team===t?'on':''}" data-a="team" data-v="${t}">${esc(S.teams[t])}</button>`).join('')}</div>`;
+const rmInner=()=>{const r=P.rm;if(!r||!dv.rmo)return '';return `<p class="mut" style="margin:6px 0">${esc(r.t||'')}</p><div class="rmg">${r.L.map((b,i)=>`<button class="btn ${b.on?'go':''}" data-a="rmx" data-i="${i}" data-k="${esc(b.k)}" ${b.x?'disabled':''}>${esc(b.l)}</button>`).join('')||'<p class="mut">ما فيه أزرار الحين</p>'}</div>`};
+const rmBox=()=>{if(!S||!me())return '';const mine=S.host===id;if(S.host&&!mine)return '';
+  if(!mine)return S.g==='lobby'?`<div class="card"><p class="mut" style="margin:0 0 8px">تبي تتحكم بشاشة التلفزيون من جوالك؟</p><button class="btn" data-a="hostme">🎮 أنا المضيف</button></div>`:'';
+  return `<div class="card rmc"><div class="row" style="justify-content:space-between;align-items:center"><b>🎮 ريموت الشاشة</b><span><button class="btn sm" data-a="rmt">${dv.rmo?'سكّره':'افتحه'}</button> <button class="btn sm" data-a="hostoff">ما أبي</button></span></div><div id="rmp">${rmInner()}</div></div>`};
+const draw=()=>{const a=$('#app');let h=`<div class="top"><b>ديوانية</b>${S&&S.pts&&S.pts[id]?`<span class="pts">${S.pts[id]} نقطة</span>`:''}<span id="conn" class="conn"></span></div>`;
+  if(!name){a.innerHTML=h+`<div class="card"><h2>وش اسمك؟</h2><input type="text" id="nm" maxlength="16" placeholder="اكتب اسمك" value=""><button class="btn big go" data-a="name">ادخل</button></div>`;conn();return}
+  const m=me();
+  if(!S){a.innerHTML=h+`<div class="card"><p>أهلاً ${esc(name)}</p><p class="mut">ننتظر الشاشة…</p></div>`;conn();return}
+  h+=`<p class="mut" style="text-align:center;margin:6px 0">${esc(name)} · <a href="#" data-a="rename" style="color:inherit">غيّر الاسم</a></p>`;
+  if(!m){h+=`<div class="card"><p>تدخل اللعبة…</p></div>`}
+  else if(S.g==='lobby'){h+=`<div class="card"><h2>دخلت ✓</h2><p>اللعبة بتبدأ من الشاشة. خلك جاهز!</p></div>`}
+  else if(S.g==='wr'){const w=S.wr,my=m.team;
+    h+=`<div class="card"><h2>ورّط خويك</h2><p class="mut">فريقك:</p>${teamRow(m)}
+      <div class="row"><button class="btn ${m.bid?'go':'gh'}" data-a="bidder" data-v="${m.bid?0:1}">${m.bid?'أنت المزايد ✓':'أنا المزايد'}</button></div></div>`;
+    if(m.bid&&my>=0){
+      if(w.ph==='bid'){const can=w.turn===my;h+=`<div class="card"><p class="mut">السؤال (لا تقوله لخويك!)</p><p class="q">كم ${esc(P.wrq||'…')} يقدر خويك يعدّد في 30 ثانية؟</p>
+        <p class="big">${w.n||0}</p><p>${w.n?'آخر مزايدة: '+esc(S.teams[w.by]):'ابدأ المزاد'}</p>
+        <div class="row">${[1,2,3].map(v=>`<button class="btn t${my}" data-a="bid" data-v="${v}" ${can?'':'disabled'}>+${v}</button>`).join('')}</div>
+        ${w.n&&can?'<button class="btn big no" data-a="call">ورّطهم!</button>':''}<p class="mut">${can?'دورك تزايد أو تورّطهم':'دور '+esc(S.teams[w.turn])}</p></div>`}
+      else h+=`<div class="card"><p>${w.ph==='go'?'العدّ شغال على الشاشة':'شوف الشاشة'}</p></div>`}
+    else h+=`<div class="card"><p>${w.ph==='go'?'يلا! السؤال على الشاشة':'المزايدين يزايدون عليك… استعد!'}</p></div>`}
+  else if(S.g==='mf'){const r=P.mf;
+    if(!r||r.round!==S.mf.round)h+=`<div class="card"><p>الراوي يوزّع الأدوار…</p></div>`;
+    else if(!shown)h+=`<div class="card"><p class="mut">تأكد ما أحد يشوف شاشتك</p><div class="hide" data-a="reveal">اضغط وشوف دورك</div></div>`;
+    else h+=`<div class="card"><p class="mut">دورك</p><div class="role ${r.role==='مافيا'?'mf':''}">${esc(r.role)}</div><p>${esc(r.tip||'')}</p>${r.mates&&r.mates.length?`<p><b>خويك بالمافيا:</b> ${r.mates.map(esc).join('، ')}</p>`:''}
+      <button class="btn gh" data-a="rename" style="display:none"></button><p class="mut">${S.mf.dead.includes(id)?'❌ طلعت من اللعبة':''}</p></div>`}
+  else if(S.g==='bs'){const b=S.bs,r=P.bs;
+    if(b.ph==='setup')h+=`<div class="card"><h2>برا السالفة</h2><p>استعد، الكلمة بتوصلك…</p></div>`;
+    else if(!r||r.round!==b.round)h+=`<div class="card"><p>تجيك الكلمة…</p></div>`;
+    else if(b.ph==='ask'){h+=shown?`<div class="card"><p class="mut">الفئة: ${esc(r.cat)}</p>${r.word?`<p class="mut">الكلمة</p><div class="role">${esc(r.word)}</div><p>لا تقولها! اسأل وجاوب بذكاء.</p>`:`<div class="role mf">أنت برا السالفة 🤫</div><p>ما تعرف الكلمة. سايرهم وحاول تعرفها من أسئلتهم.</p>`}<button class="btn gh" data-a="hidebs">خبّها</button></div>`
+      :`<div class="card"><p class="mut">تأكد ما أحد يشوف شاشتك</p><div class="hide" data-a="reveal">اضغط وشوف كلمتك</div></div>`}
+    else if(b.ph==='vote')h+=dv.bs===b.round?`<div class="card"><h2>صوّتت ✓</h2><p>ننتظر الباقين…</p></div>`:`<div class="card"><h2>مين برا السالفة؟</h2><div class="vote">${S.P.filter(p=>p.id!==id).map(p=>`<button class="btn yl" data-a="bsv" data-v="${p.id}">${esc(p.name)}</button>`).join('')}</div></div>`;
+    else{const g=P.bsg;h+=`<div class="card"><p class="mut">الكلمة كانت</p><div class="role">${esc(b.word)}</div><p>${b.caught?'انكشف اللي برا السالفة 🎯':'اللي برا السالفة فلت 😈'}</p></div>`;
+      if(g&&g.round===b.round&&!b.guess&&dv.bsg!==b.round)h+=`<div class="card"><h2>خمّن الكلمة!</h2><p class="mut">لو عرفتها تاخذ 100</p><div class="vote">${g.opts.map(w=>`<button class="btn yl" data-a="bsg" data-v="${esc(w)}">${esc(w)}</button>`).join('')}</div></div>`;
+      else if(b.guess)h+=`<div class="card"><p>${b.guess.ok?'عرف الكلمة ✓':'خمّن غلط ✕'}</p></div>`}}
+  else if(S.g==='sh'){const H=S.sh,my=m.team,inT=my===H.t;
+    const blk=(o,n)=>{const key=H.r+S.g+H.seg;if(dv.blr!==key){dv.bl=[0,0,0,0,0,0,0];dv.blr=key}const tot=dv.bl.reduce((a,c)=>a+c,0);return `<p class="big">${10-tot} باقي</p>${o.slice(0,n).map((x,k)=>`<div class="row" style="align-items:center;margin:4px 0"><button class="btn gh" data-a="bl" data-k="${k}" data-v="-1" style="flex:0 0 52px">−</button><b style="flex:1">${esc(x)} <span style="color:#8c1c1f">${dv.bl[k]}</span></b><button class="btn yl" data-a="bl" data-k="${k}" data-v="1" style="flex:0 0 52px">+</button></div>`).join('')}`};
+    h+=`<div class="card"><h2>ليلة التحدي</h2><p class="mut">فريقك:</p>${teamRow(m)}</div>`;
+    if(H.seg==='menu')h+=`<div class="card"><p>اختار فريقك، والفقرة بتبدأ من الشاشة.</p></div>`;
+    else if(H.seg==='md'){if(!inT)h+=`<div class="card"><p>الدور على الفريق الثاني، شوف الشاشة</p></div>`;
+      else if(H.ph==='write')h+=dv.md===H.r?`<div class="card"><h2>أرسلت ✓</h2><p class="big">${esc(dv.mdw)}</p></div>`:`<div class="card"><p class="q">${esc(H.q)}</p><p><b>${H.mode==='same'?'🤝 لازم تكتبون نفس الجواب':'⚔️ لازم كل واحد جوابه غير'}</b></p><input type="text" id="mdw" maxlength="30" placeholder="جوابك"><button class="btn big go" data-a="mda">أرسل</button></div>`;
+      else h+=`<div class="card"><p>${H.res&&H.res.win?'زبطت! 🎉':'ما زبطت 😅'}</p></div>`}
+    else if(H.seg==='nq'){const r=P.nq;
+      if(H.ph==='res')h+=`<div class="card"><p class="big">تطابق ${H.res.pct}%</p></div>`;
+      else if(id===H.ch)h+=dv.nqp===H.r?`<div class="card"><h2>اخترت ✓</h2><p class="big">${esc(H.o[dv.nqv])}</p><p class="mut">لا تقول لأحد!</p></div>`:`<div class="card"><p class="q">${esc(H.q)}</p><p class="mut">اختار جوابك بالسر</p><div class="vote">${H.o.map((o,k)=>`<button class="btn yl" data-a="nqp" data-v="${k}">${esc(o)}</button>`).join('')}</div></div>`;
+      else if(id===H.di)h+=dv.nqd===H.r?`<div class="card"><h2>وزّعت ✓</h2></div>`:`<div class="card"><p class="q">${esc(H.q)}</p><p class="mut">وزّع 10 مربعات على اللي تتوقع ${esc((S.P.find(p=>p.id===H.ch)||{}).name||'')} اختاره</p>${blk(H.o,5)}<button class="btn big go" data-a="nqd">قفّل</button></div>`;
+      else h+=`<div class="card"><p>شوف الشاشة 👀</p></div>`}
+    else if(H.seg==='wz'){if(H.ph==='res')h+=`<div class="card"><p>الجواب: <b>${esc(H.o[H.res.c])}</b></p></div>`;
+      else if(my!==0&&my!==1)h+=`<div class="card"><p>اختار فريقك أول</p></div>`;
+      else if(H.lock[my]||dv.wzd===H.r)h+=`<div class="card"><h2>فريقك قفّل ✓</h2></div>`;
+      else h+=`<div class="card"><p class="q">${esc(H.q)}</p><p class="mut">وزّع 10 عملات (واحد من الفريق يكفي)</p>${blk(H.o,7)}<button class="btn big go" data-a="wzd">قفّل</button></div>`}
+    else if(H.seg==='ch'){const w=P.ch;
+      if(id===H.actor&&H.ph==='play'&&w&&w.r===H.r&&w.w)h+=`<div class="card"><p class="mut">مثّل هالكلمة</p><div class="role">${esc(w.w)}</div><div class="clock" id="sclk"></div><div class="vote"><button class="btn go big" data-a="cho">عرفوها ✓</button><button class="btn gh big" data-a="chs">تخطّي</button></div></div>`;
+      else if(id===H.actor&&H.ph==='ready')h+=`<div class="card"><h2>أنت الممثل!</h2><p>أول ما تبدأ الشاشة تطلع لك الكلمات هني.</p></div>`;
+      else h+=`<div class="card"><p>${inT?'خمّنوا وش يمثّل!':'الفريق الثاني يمثّل'}</p><p class="big">${H.n||0}</p></div>`}}
+  else if(S.g==='tp'){const t=S.tp,r=P.tp,m0=me();h+=`<div class="card"><h2>تحدي الفرق</h2><p class="mut">فريقك:</p>${teamRow(m0)}</div>`;
+    if(t.ph==='setup')h+=`<div class="card"><p>اختار فريقك، والأسماء بتوصل من الشاشة.</p></div>`;
+    else if(t.ph==='play'){if(!m0||(m0.team!==0&&m0.team!==1))h+=`<div class="card"><p>اختار فريقك فوق 👆</p></div>`;
+      else if(!r||r.round!==t.round)h+=`<div class="card"><p>يوصلك الاسم…</p></div>`;
+      else h+=`<div class="card"><p class="mut">الفريق الثاني لازم يعرف:</p><div class="role">${esc(r.name)}</div><p>جاوبوا أسئلتهم بـ«إيه» أو «لا» بس. 🤫 لا تخلّونهم يشوفون الجوال!</p><p class="big">${t.turn===m0.team?'دوركم تسألون':'دورهم يسألون'}</p></div>`}
+    else h+=`<div class="card"><p>شوف الشاشة 👀</p></div>`}
+  else if(S.g==='sm'){const m=S.sm,r=P.sm;
+    if(m.ph==='setup')h+=`<div class="card"><h2>المهمة السرية</h2><p>استعد، مهمتك بتوصلك…</p></div>`;
+    else if(m.ph==='play'){if(!r||r.round!==m.round)h+=`<div class="card"><p>توصلك المهمة…</p></div>`;
+      else h+=`<div class="card"><p class="mut">مهمتك السرية 🤫 قل هالكلمات وسط السوالف بدون ما أحد ينتبه</p><div class="clock" id="mclk"></div>${r.w.map((w,k)=>`<div class="row" style="align-items:center;margin:6px 0"><b style="flex:1;font-size:22px">${esc(w)}</b>${r.st[k]===0?`<button class="btn go" data-a="smd" data-k="${k}" style="flex:0 0 auto">قلتها ✓</button>`:r.st[k]===1?'<span style="font-weight:900;color:#2e9e4f">✅ +100</span>':'<span style="font-weight:900;color:#8c1c1f">❌ انكشفت</span>'}</div>`).join('')}</div>
+        <div class="card"><h2>صدت أحد؟ 🎯</h2><p class="mut">اختار اللي تشك فيه واكتب الكلمة اللي قالها</p><div class="vote">${S.P.filter(p=>p.id!==id).map(p=>`<button class="btn ${dv.smp===p.id?'go':'yl'}" data-a="smp" data-v="${p.id}">${esc(p.name)}</button>`).join('')}</div>${dv.smp?`<input type="text" id="smw" maxlength="30" placeholder="الكلمة"><button class="btn big no" data-a="smc">صيده!</button>`:''}</div>`}
+    else h+=`<div class="card"><p>خلصت الجولة، شوف الشاشة 👀</p></div>`}
+  else if(S.g==='lt'){const t=S.lt,r=P.lt;
+    if(t.ph==='setup')h+=`<div class="card"><h2>لا تنكشف</h2><p>استعد، سؤالك بيوصلك…</p></div>`;
+    else if(!r||r.round!==t.round)h+=`<div class="card"><p>يوصلك السؤال…</p></div>`;
+    else if(t.ph==='write')h+=dv.lt===t.round?`<div class="card"><h2>أرسلت ✓</h2><p class="big">${esc(dv.ltw)}</p><p class="mut">ننتظر الباقين…</p></div>`:`<div class="card"><p class="mut">سؤالك (لا تقوله لأحد)</p><p class="q">${esc(r.q)}</p><input type="text" id="ltw" maxlength="40" placeholder="جوابك"><button class="btn big go" data-a="lta">أرسل</button></div>`;
+    else if(t.ph==='show')h+=`<div class="card"><p>الأجوبة على الشاشة 👀</p><p class="mut">سؤالك كان: ${esc(r.q)}</p></div>`;
+    else if(t.ph==='vote')h+=dv.ltv===t.round?`<div class="card"><h2>صوّتت ✓</h2></div>`:`<div class="card"><h2>مين اللي جاه سؤال ثاني؟</h2><div class="vote">${S.P.filter(p=>p.id!==id).map(p=>`<button class="btn yl" data-a="ltv" data-v="${p.id}">${esc(p.name)}</button>`).join('')}</div></div>`;
+    else h+=`<div class="card"><p>${t.imp===id?(t.caught?'انكشفت 😅':'ما انكشفت! +200 😈'):(t.caught?'كشفتوه 🎯':'فلت منكم 😈')}</p></div>`}
+  else if(S.g==='wb'){const b=S.wb,r=P.wb&&P.wb.rd===b.rd&&!P.wb.end?P.wb:null,m=me()||{},exN=(S.P.find(p=>p.id===b.ex)||{}).name||'';
+    if(b.ph==='setup')h+=`<div class="card"><h2>بدون كلام</h2><p>اختار فريقك:</p>${teamRow(m)}</div>`;
+    else if(b.ph==='ready')h+=b.ex===id?`<div class="card"><h2>دورك تشرح! 🎤</h2><p>لما تكون جاهز اضغط ابدأ، وبتطلع لك الكلمات.</p><button class="btn big go" data-a="wbgo">ابدأ</button></div>`:`<div class="card"><p>${esc(exN)} بيشرح لفريق ${esc(S.teams[b.t])}</p>${m.team===b.t?'<p class="big">جهّزوا نفسكم تخمّنون!</p>':'<p class="mut">بتشوفون الكلمات الممنوعة وتصيدونه</p>'}</div>`;
+    else if(b.ph==='run'&&b.ex===id&&r&&r.role==='ex')h+=`<div class="card"><div class="clock" id="wclk"></div><p class="mut" style="margin:0">${b.mode==='tb'?'وصّف':'مثّل بدون كلام'}</p><div class="role">${esc(r.w)}</div>${r.f.length?`<p class="mut" style="margin:8px 0 4px">ممنوع تقول:</p><div class="vote">${r.f.map(x=>`<span class="btn no" style="cursor:default">${esc(x)}</span>`).join('')}</div>`:''}</div><div class="row" style="gap:10px"><button class="btn big go" data-a="wbr" data-v="1" style="flex:2">✓ صح</button><button class="btn big" data-a="wbr" data-v="0" style="flex:1">⏭ تخطّي</button></div><p class="mut" style="text-align:center">✓ ${b.ok} · ⏭ ${b.sk}${b.mode==='tb'?' · ✕ '+b.bad:''}</p>`;
+    else if(b.ph==='run'&&r&&r.role==='watch')h+=`<div class="card"><div class="clock" id="wclk"></div><p class="mut" style="margin:0">${esc(exN)} يشرح هذي (لا تقولونها!)</p><div class="role">${esc(r.w)}</div>${r.f.length?`<p class="mut" style="margin:8px 0 4px">إذا قال وحدة من هذي صيدوه:</p><div class="vote">${r.f.map(x=>`<span class="btn" style="cursor:default">${esc(x)}</span>`).join('')}</div><button class="btn big no" data-a="wbb" ${dv.wbb===r.i?'disabled':''}>✕ قالها!</button>`:''}</div>`;
+    else if(b.ph==='run')h+=`<div class="card"><div class="clock" id="wclk"></div><h2>${esc(exN)} يشرح لكم</h2><p class="big">خمّنوا بصوت عالي! 🗣️</p></div>`;
+    else h+=`<div class="card"><h2>خلص الدور</h2><p>✓ ${b.ok} كلمة</p><p class="mut">النتيجة على الشاشة</p></div>`}
+  else if(S.g==='tl'){const t=S.tl,r=P.tl,key=t.n+'|'+t.r;
+    if(t.ph==='setup')h+=`<div class="card"><h2>ارسمها وكمّلها</h2><p>استعد…</p></div>`;
+    else if(t.ph==='show')h+=`<div class="card"><h2>شوفوا الشاشة 😂</h2><p>السلاسل تنعرض وحدة وحدة.</p></div>`;
+    else if(!t.o.includes(id))h+=`<div class="card"><p>دخلت بنص اللعبة، انتظر الجولة الجاية.</p></div>`;
+    else if(!r||r.n!==t.n||r.r!==t.r)h+=`<div class="card"><p>يوصلك دورك…</p></div>`;
+    else if(dv.tls===key)h+=`<div class="card"><h2>أرسلت ✓</h2>${dv.tlw?`<p class="big">${esc(dv.tlw)}</p>`:''}<p class="mut">ننتظر الباقين (${t.sent.length} من ${t.N})</p><div class="clock" id="lclk"></div></div>`;
+    else if(r.k==='w')h+=`<div class="card"><p class="mut">الدور ${t.r+1} من ${t.rounds}</p><div class="clock" id="lclk"></div>${r.r?`<p>وش هذي الرسمة؟ اكتب وش فهمت منها:</p><canvas id="pv" width="500" height="500" style="width:100%;border-radius:14px;border:2px solid #2a141022;background:#fff"></canvas>`:`<p>اكتب جملة غريبة أو موقف يضحك، عشان اللي بعدك يرسمه. مثل: «جمل يسوق سيكل بالمطر»</p>`}<input type="text" id="tlw" maxlength="60" placeholder="${r.r?'وش فهمت؟':'جملتك'}"><button class="btn big go" data-a="tlw">أرسل</button></div>`;
+    else{if(dv.tlrd!==key){dv.tlrd=key;LS=[]}h+=`<div class="card" style="padding:10px"><p style="margin:0">ارسم: <span class="word">${esc(r.prev||'')}</span> <span class="clock" id="lclk" style="font-size:26px"></span></p>
+      <canvas id="pc" width="700" height="700"></canvas><div class="cols">${COLS.map(c=>`<button data-a="dcol" data-v="${c}" class="${pen.c===c?'on':''}" style="background:${c}"></button>`).join('')}</div>
+      <div class="wds">${[[3,'رفيع'],[6,'وسط'],[14,'عريض'],[30,'ممسحة']].map(x=>`<button data-a="dw" data-v="${x[0]}" class="${pen.w===x[0]?'on':''}">${x[1]}</button>`).join('')}<button data-a="tlclr">امسح الكل</button></div>
+      <button class="btn big go" data-a="tld">أرسل الرسمة</button></div>`}}
+  else if(S.g==='kz'){const k=S.kz,x=P.kzx&&P.kzx.i===k.n?P.kzx.msg:'',nm=w=>String(w||'').replace(/\s/g,'');if(x&&dv.kz===k.n&&dv.kzx!==x){dv.kz=null;dv.kzx=x}
+    h+=`<div class="card"><p class="mut">كذّبهم · سؤال ${k.n}</p><p class="q">${esc(k.q)}</p><div class="clock" id="kclk"></div></div>`;
+    if(k.ph==='write')h+=dv.kz===k.n?`<div class="card"><h2>أرسلت كذبتك ✓</h2><p class="big">${esc(dv.kzw)}</p><p class="mut">ننتظر الباقين…</p></div>`:`<div class="card">${x?`<p style="color:#8c1c1f;font-weight:800">${esc(x)}</p>`:''}<p>اكتب كذبة مقنعة تكمّل الجملة، عشان ينخدعون فيها:</p><input type="text" id="kzw" maxlength="40" placeholder="كذبتك"><button class="btn big go" data-a="kza">أرسل</button></div>`;
+    else if(k.ph==='pick')h+=dv.kzp===k.n?`<div class="card"><h2>اخترت ✓</h2><p class="big">${esc(k.opts[dv.kzpv]||'')}</p></div>`:`<div class="card"><h2>وش الجواب الصح؟</h2><div class="vote">${k.opts.map((w,j)=>dv.kz===k.n&&nm(w)===nm(dv.kzw)?'':`<button class="btn yl" data-a="kzp" data-v="${j}">${esc(w)}</button>`).join('')}</div></div>`;
+    else h+=`<div class="card"><p>النتيجة على الشاشة 👀</p></div>`}
+  else if(S.g==='qp'){const k=S.qp,nm=w=>String(w||'').replace(/\s/g,'');h+=`<div class="card"><p class="mut">أطقطق جواب · سؤال ${k.n}</p><p class="q">${esc(k.q)}</p><div class="clock" id="qclk"></div></div>`;
+    if(k.ph==='write')h+=dv.qp===k.n?`<div class="card"><h2>أرسلت ✓</h2><p class="big">${esc(dv.qpw)}</p><p class="mut">ننتظر الباقين…</p></div>`:`<div class="card"><p>اكتب أضحك جواب يطري على بالك:</p><input type="text" id="qpw" maxlength="60" placeholder="جوابك"><button class="btn big go" data-a="qpa">أرسل</button></div>`;
+    else if(k.ph==='vote')h+=dv.qpv===k.n?`<div class="card"><h2>صوّتت ✓</h2><p class="big">${esc(k.opts[dv.qpvv]||'')}</p></div>`:`<div class="card"><h2>وش أضحك جواب؟</h2><div class="vote" style="grid-template-columns:1fr">${k.opts.map((w,j)=>dv.qp===k.n&&nm(w)===nm(dv.qpw)?'':`<button class="btn yl" data-a="qpv" data-v="${j}">${esc(w)}</button>`).join('')}</div></div>`;
+    else h+=`<div class="card"><p>النتيجة على الشاشة 👀</p></div>`}
+  else if(S.g==='wk'){const k=S.wk,hot=k.hot===id,hn=esc((S.P.find(p=>p.id===k.hot)||{}).name||'');h+=`<div class="card"><p class="mut">مين يعرف ${hot?'عنك':hn}؟</p><p class="q">${esc(k.q)}</p></div>`;
+    const ob=a=>`<div class="vote" style="grid-template-columns:1fr">${k.o.map((w,j)=>`<button class="btn yl" data-a="${a}" data-v="${j}">${esc(w)}</button>`).join('')}</div>`;
+    if(k.ph==='ans')h+=hot?(dv.wka===k.n?`<div class="card"><h2>جاوبت ✓</h2></div>`:`<div class="card"><h2>جاوب عن نفسك بصراحة 🤫</h2>${ob('wka')}</div>`):`<div class="card"><p>${hn} يجاوب عن نفسه بالسر… جهّز نفسك تخمّن</p></div>`;
+    else if(k.ph==='guess')h+=hot?`<div class="card"><h2>خلهم يخمنون 😏</h2><p class="big">${esc(k.o[dv.wkav]??'')}</p></div>`:dv.wkg===k.n?`<div class="card"><h2>خمّنت ✓</h2><p class="big">${esc(k.o[dv.wkgv])}</p></div>`:`<div class="card"><h2>وش تتوقع ${hn} اختار؟</h2>${ob('wkg')}</div>`;
+    else h+=`<div class="card"><p>الجواب: <b>${esc(k.o[k.ans])}</b></p><p class="mut">${hot?'':dv.wkgv===k.ans&&dv.wkg===k.n?'عرفته! +100 🎉':'ما عرفته 😅'}</p></div>`}
+  else if(S.g==='wy'){const w=S.wy;h+=`<div class="card"><p class="mut">وش تفضّل؟</p></div>`;
+    if(w.ph==='vote')h+=dv.wy===w.i?`<div class="card"><h2>اخترت ✓</h2><p class="q">${esc(w.q[dv.wyc])}</p><p class="mut">ننتظر الباقين…</p></div>`:`<div class="card"><div class="vote" style="grid-template-columns:1fr">${[0,1].map(i=>`<button class="btn big ${i?'':'go'}" data-a="wyv" data-v="${i}">${esc(w.q[i])}</button>`).join('<p style="text-align:center;font-weight:900;margin:2px">ولا</p>')}</div></div>`;
+    else h+=`<div class="card"><p>النتيجة على الشاشة 👀</p>${w.res?`<p class="q">${w.res[0].length>w.res[1].length?esc(w.q[0]):w.res[1].length>w.res[0].length?esc(w.q[1]):'تعادل!'}</p>`:''}</div>`}
+  else if(S.g==='mn'){const m=S.mn;h+=`<div class="card"><p class="mut">من فينا؟</p><p class="q">${esc(m.q)}</p></div>`;
+    if(m.ph==='vote')h+=dv.mn===m.i?`<div class="card"><h2>صوّتت ✓</h2><p>بالسر، محد بيعرف 🤫</p></div>`:`<div class="card"><div class="vote">${S.P.map(p=>`<button class="btn yl" data-a="mnv" data-v="${p.id}">${esc(p.name)}</button>`).join('')}</div></div>`;
+    else h+=`<div class="card"><p>النتيجة على الشاشة 👀</p></div>`}
+  else if(S.g==='tk'){const k=S.tk,key=k.i+'|'+k.q;h+=`<div class="card"><p class="mut">التخاطر · اكتب نفس اللي بيكتبونه</p><p class="q">${esc(k.q)}</p><div class="clock" id="tclk"></div></div>`;
+    if(k.ph==='write')h+=dv.tk===key?`<div class="card"><h2>أرسلت ✓</h2><p class="big">${esc(dv.tkw)}</p></div>`:`<div class="card"><input type="text" id="tkw" maxlength="30" placeholder="جوابك"><button class="btn big go" data-a="tka">أرسل</button></div>`;
+    else h+=`<div class="card"><p>شوف الشاشة: مين كتب مثلك؟</p></div>`}
+  else if(S.g==='bz'){const z=S.bz,bad=z.bad.includes(id);h+=`<div class="card"><p class="mut">أسرع جواب</p>${z.ph==='ready'?'<p class="big">استعد…</p>':`<p class="q">${esc(z.q)}</p>`}
+      <button class="bzb" data-a="bz" ${z.ph==='open'&&!bad?'':'disabled'}>${z.ph==='lock'?(z.by===id?'أنت! جاوب':'🔒'):bad?'✕':'🔔'}</button>
+      <p>${z.ph==='lock'?(z.by===id?'جاوب بصوت عالي!':esc((S.P.find(p=>p.id===z.by)||{}).name||'')+' ضغط قبلك'):z.ph==='show'?'الجواب: '+esc(z.a):bad?'غلطت، انتظر السؤال الجاي':z.ph==='open'?'اضغط أول ما تعرف!':''}</p></div>`}
+  else if(S.g==='tf'){const f=S.tf,key=f.i+'|'+f.q;h+=`<div class="card"><p class="mut">صدق أو كذب</p><p class="q">${esc(f.q)}</p><div class="clock" id="fclk"></div></div>`;
+    if(f.ph==='vote')h+=dv.tf===key?`<div class="card"><h2>اخترت ${dv.tfv?'صح':'كذب'} ✓</h2></div>`:`<div class="card"><div class="vote"><button class="btn go big" data-a="tfv" data-v="1">صح ✓</button><button class="btn no big" data-a="tfv" data-v="0">كذب ✕</button></div></div>`;
+    else h+=`<div class="card"><div class="role" style="color:${f.ans?'#2e9e4f':'#8c1c1f'}">${f.ans?'صح':'كذب'}</div><p>${f.right.includes(id)?'جبتها! +100 🎉':'فاتتك 😅'}</p></div>`}
+  else if(S.g==='dr'){const r=S.dr,me2=r.drawer===id,w=P.dr;
+    if(r.ph==='ready')h+=`<div class="card"><h2>ارسم وخمّن</h2><p>استعد…</p></div>`;
+    else if(r.ph==='res')h+=`<div class="card"><p class="mut">الكلمة كانت</p><div class="role">${esc(r.word)}</div><p>${r.got.includes(id)?'خمّنتها ✓':me2?'عرفها '+r.got.length:'فاتتك 😅'}</p></div>`;
+    else if(me2){if(drRound!==r.round){drRound=r.round;LS=[]}
+      h+=`<div class="card" style="padding:10px"><p style="margin:0">ارسم: <span class="word">${esc(w&&w.round===r.round?w.word:'…')}</span> <span class="clock" id="dclk" style="font-size:26px"></span></p>
+      <canvas id="pc" width="700" height="700"></canvas><div class="cols">${COLS.map(c=>`<button data-a="dcol" data-v="${c}" class="${pen.c===c?'on':''}" style="background:${c}"></button>`).join('')}</div>
+      <div class="wds">${[[3,'رفيع'],[6,'وسط'],[14,'عريض'],[30,'ممسحة']].map(x=>`<button data-a="dw" data-v="${x[0]}" class="${pen.w===x[0]?'on':''}">${x[1]}</button>`).join('')}<button data-a="dclr">امسح الكل</button></div>
+      <p class="mut" id="drinfo">عرفوها: ${r.got.length}</p></div>`}
+    else h+=r.got.includes(id)?`<div class="card"><h2>خمّنتها ✓</h2><p>انتظر الباقين…</p><div class="clock" id="dclk"></div></div>`:`<div class="card"><p class="mut">${esc((S.P.find(p=>p.id===r.drawer)||{}).name||'')} يرسم، شوف الشاشة</p><div class="clock" id="dclk"></div><p class="big" style="letter-spacing:6px;direction:ltr">${'_ '.repeat(r.len)}</p>
+      <input type="text" id="drw" maxlength="30" placeholder="وش يرسم؟"><button class="btn big go" data-a="drg">خمّن</button></div>`}
+  else if(S.g==='zq'){const z=S.zq,cur=z.ph==='play'&&z.alive[z.cur]===id,out=z.ph==='play'&&!z.alive.includes(id);
+    h+=`<div class="card"><h2>زنقة</h2><p class="mut">الفئة</p><p class="big">${esc(z.cat||'…')}</p></div>`;
+    if(z.ph!=='play')h+=`<div class="card"><p>${z.ph==='end'?'خلصت الجولة، شوف الشاشة':'استعد…'}</p></div>`;
+    else if(out)h+=`<div class="card"><p class="big">❌ طلعت</p><p class="mut">انتظر الجولة الجاية</p></div>`;
+    else if(cur&&draft.zsent!==z.turnN)h+=`<div class="card"><p class="big" style="color:#2e9e4f">دورك!</p><div class="clock" id="zclk"></div>
+      <p class="mut">اختار الحرف واكتب الكلمة</p><div class="keys">${S.ZL.map(l=>`<button class="${draft.zl===l?'on':''}" data-a="zl" data-v="${l}" ${z.used.includes(l)?'disabled':''}>${l}</button>`).join('')}</div>
+      <input type="text" id="zw" maxlength="30" placeholder="${draft.zl?'كلمة تبدأ بـ '+draft.zl:'اختار حرف أول'}"><button class="btn big go" data-a="zsend">أرسل</button></div>`;
+    else h+=`<div class="card"><p>${cur?'وصلت ✓ ننتظر الحكم':'دور '+esc((S.P.find(p=>p.id===z.alive[z.cur])||{}).name||'')}</p><div class="clock" id="zclk"></div></div>`}
+  else if(S.g==='ah'){const r=S.ah;
+    if(r.ph==='play'){if(lastRound!==r.round){lastRound=r.round;draft.ah={};sentStop=0}
+      h+=`<div class="card"><div class="letter">${esc(r.l)}</div><div class="clock" id="aclk"></div>${r.stopBy?`<p class="q">ستوب! ${esc(r.stopBy)} خلّص</p>`:''}
+      ${S.AHC.map(c=>`<label class="fld">${c}<input type="text" data-ah="${c}" maxlength="24" value="${esc((draft.ah||{})[c]||'')}" ${sentStop?'disabled':''}></label>`).join('')}
+      ${sentStop?'<p>أرسلت ✓</p>':'<button class="btn big no" data-a="ahstop">خلّصت! ستوب</button>'}</div>`}
+    else h+=`<div class="card"><p>${r.ph==='mark'?'التصحيح على الشاشة':'استعد للحرف الجاي…'}</p></div>`}
+  if(S&&['mn','bs','lt'].includes(S.g)&&S[S.g]&&S[S.g].ph==='res'&&S.vr&&S.vr.g===S.g){const v=S.vr,mx=Math.max(1,...v.bars.map(b=>b[1])),rk=S.P.map(p=>[p.id,S.pts[p.id]||0]).sort((a,b)=>b[1]-a[1]),nm=x=>esc((S.P.find(p=>p.id===x)||{}).name||'؟');
+    h+=`<div class="card vrb"><h2>الأصوات</h2>${v.bars.map(([x,n],j)=>`<div class="vrr"><b>${nm(x)}</b><span class="vrt"><i class="${j===0&&n>0?'hi':''}" style="width:${n?Math.max(8,n/mx*100):3}%"></i></span><em>${n}</em></div>`).join('')}${v.arrows.length?`<p class="vra">${v.arrows.map(([a,b])=>nm(a)+' ← '+nm(b)).join('، ')}</p>`:''}</div>
+    <div class="card vrb"><h2>الترتيب</h2>${rk.map(([x,n],j)=>`<div class="vrk"><span class="n">${j+1}</span><b>${nm(x)}${x===id?' <span class="you">أنت</span>':''}</b><em>${n}${v.delta[x]?` <small>${v.delta[x]>0?'+':''}${v.delta[x]}</small>`:''}</em></div>`).join('')}</div>`+
+    (S.lead===id?`<div class="card"><h2>دورك تبدأ الجولة الجاية 🎬</h2>${S.g==='mn'?'<input type="text" id="lq" maxlength="90" placeholder="اكتب سؤالك (اختياري): مين أكثر واحد…">':''}<button class="btn big go" data-a="lnext">ابدأ الجولة الجاية</button></div>`:`<p class="mut" style="text-align:center">ننتظر ${nm(S.lead)} يبدأ الجولة الجاية…</p>`)}
+  h+=rmBox();a.innerHTML=h;conn();tick();bindPad();if($('#pc'))paint();const pv=$('#pv');if(pv&&P.tl&&Array.isArray(P.tl.prev)){const x=pv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,pv.width,pv.height);P.tl.prev.forEach(z=>seg(x,pv,z,0))}};
+const tick=()=>{if(!S)return;[['#qclk','qp'],['#wclk','wb'],['#lclk','tl'],['#kclk','kz'],['#mclk','sm'],['#tclk','tk'],['#fclk','tf'],['#dclk','dr'],['#sclk','sh']].forEach(([q,k])=>{const e=$(q);if(e&&S[k]&&S[k].tEnd){const v=left(S[k].tEnd);e.textContent=v>99?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v;e.classList.toggle('low',v<=5)}});const z=$('#zclk');if(z&&S.zq&&S.zq.tEnd){const v=left(S.zq.tEnd);z.textContent=v;z.classList.toggle('low',v<=5)}
+  const ac=$('#aclk');if(ac&&S.ah&&S.ah.tEnd){const v=left(S.ah.tEnd);ac.textContent=v;ac.classList.toggle('low',v<=10)}};
+setInterval(tick,250);
+C=mqtt.connect(DWBK[+DWH[1]||0]||DWBK[0],{connectTimeout:8000,reconnectPeriod:3000});
+C.on('connect',()=>{C.subscribe([T+'st',T+'p/'+id,T+'hb']);join();conn()});
+C.on('message',(t,msg)=>{let d;try{d=JSON.parse(new TextDecoder().decode(msg))}catch(e){return}
+  tvSeen=Date.now();
+  if(t===T+'hb'){conn();return}
+  if(t===T+'st'){const prevG=S&&S.g;if(d.now)d.off=d.now-Date.now();
+    if(S&&S.g==='ah'&&d.g==='ah'&&S.ah.ph==='play'&&d.ah.ph!=='play'&&!sentStop){saveAH();send({t:'ah',a:draft.ah||{}});sentStop=1}
+    if(S&&S.g==='ah'&&d.ah&&d.ah.stopBy&&!S.ah.stopBy){}
+    const keepFocus=document.activeElement&&document.activeElement.tagName==='INPUT'?document.activeElement.dataset.ah||document.activeElement.id:null;
+    S=d;if(prevG!==S.g)shown=0;if(S.g==='ah'&&S.ah.ph==='play')saveAH();
+    if(keepFocus&&S.g!=='zq'){tick();conn();if(!me())join();return}
+    if(S.g==='zq'&&keepFocus==='zw'&&S.zq.alive[S.zq.cur]===id){tick();return}
+    if(S.g==='tl'&&prevG==='tl'&&S.tl.ph==='play'&&$('#pc')&&dv.tlrd===S.tl.n+'|'+S.tl.r&&dv.tls!==dv.tlrd){tick();return}
+    if(S.g==='dr'&&S.dr.ph==='draw'&&S.dr.drawer===id&&$('#pc')&&drRound===S.dr.round&&prevG==='dr'){const e=$('#drinfo');if(e)e.textContent='عرفوها: '+S.dr.got.length;tick();return}
+    if(!me())join();draw();return}
+  if(t===T+'p/'+id){P=Object.assign(P,d);if(d.rm&&Object.keys(d).length===1){const e=$('#rmp');if(e){e.innerHTML=rmInner();return}if(S&&S.host===id&&!dv.rmo)return;if(document.activeElement&&document.activeElement.tagName==='INPUT')return}if(d.ch&&$('.role')&&S.g==='sh'){const e=$('.role');if(d.ch.w){e.textContent=d.ch.w;return}}if(d.mf||d.bs)shown=0;if(d.dr&&$('#pc')){const e=$('.word');if(e&&d.dr.round===S.dr.round){e.textContent=d.dr.word;return}}draw()}});
+C.on('close',conn);
+setInterval(()=>{if(C.connected&&name)send({t:'hb'});conn()},5000);
+draw();
+</script></body></html>
