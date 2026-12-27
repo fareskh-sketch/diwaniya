@@ -1,0 +1,42 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الحكم · ديوانية</title><link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#16202c;color:#f7efe2;font-family:Tajawal,system-ui,sans-serif;font-size:18px}#app{padding:12px;display:grid;gap:10px;max-width:560px;margin:auto}
+h1,h2,.g{font-family:Lalezar,sans-serif;font-weight:400;margin:0}.top{display:flex;justify-content:space-between;align-items:center}.g{font-size:26px;color:#ffc93c}
+.cn{font-size:13px;padding:4px 10px;border-radius:99px;background:#2b3a4c}.cn.on{background:#2e9e4f}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sc div{border:3px solid #f7efe2;border-radius:16px;padding:6px;text-align:center;font-family:Lalezar,sans-serif;font-size:22px}.sc .t0{background:#e5482f}.sc .t1{background:#3b6fe0}
+.q{background:#1f2c3b;border:3px solid #f7efe2;border-radius:18px;padding:12px;font-size:20px;font-weight:800;text-align:center;white-space:pre-wrap}
+.a{background:#f7efe2;color:#1d1a16;border-radius:18px;padding:12px;text-align:center;border:4px solid #2e9e4f}.a small{display:block;color:#2e9e4f;font-weight:800;font-size:14px}.a b{font-family:Lalezar,sans-serif;font-weight:400;font-size:30px;line-height:1.25;white-space:pre-wrap}
+.w{text-align:center;color:#ffc93c;font-weight:800;min-height:1.2em}
+.bs{display:flex;flex-wrap:wrap;gap:8px}.bs button{flex:1 1 30%;min-height:52px;border:2px solid #f7efe2;border-radius:14px;background:#2b3a4c;color:#fff;font:800 17px Tajawal,sans-serif;padding:8px}
+.bs button.ok{background:#2e9e4f;flex-basis:45%;min-height:70px;font-size:24px}.bs button.no{background:#e5482f;flex-basis:45%;min-height:70px;font-size:24px}.bs button.t0{background:#e5482f;flex-basis:45%;min-height:64px}.bs button.t1{background:#3b6fe0;flex-basis:45%;min-height:64px}.bs button.go{background:#ffc93c;color:#1d1a16}
+.bs button:disabled{opacity:.35}.e{text-align:center;padding:30px 10px;color:#f7efe2cc}</style></head><body><div id="app"><div class="e">يتصل…</div></div>
+<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script><script>
+const DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+/* اتصال بكذا سيرفر MQTT بنفس الوقت: إذا طاح واحد يكمل الباقي (2026-12-27) */
+window.mqttMulti=function(urls,opt){var H={},subs=[],ret={},seen={},cs=[],first=0;
+var M={connected:false,on:function(e,f){(H[e]=H[e]||[]).push(f);return M},emit:function(e,a,b){(H[e]||[]).forEach(function(f){try{f(a,b)}catch(x){console.warn(x)}})},
+subscribe:function(t){var a=Array.isArray(t)?t:[t];a.forEach(function(x){if(subs.indexOf(x)<0)subs.push(x)});cs.forEach(function(c){if(c.connected)c.subscribe(a)});return M},
+publish:function(t,m,o,cb){m=typeof m==='string'?m:String(m);var w=m===''?'':'\u0001'+Math.random().toString(36).slice(2,10)+'\u0001'+m;if(o&&o.retain)ret[t]=w;cs.forEach(function(c){if(c.connected)try{c.publish(t,w,o||{})}catch(e){}});if(cb)try{cb()}catch(e){}return M},
+end:function(){cs.forEach(function(c){try{c.end(true)}catch(e){}})}};
+function upd(){var on=cs.some(function(c){return c.connected});if(on!==M.connected){M.connected=on;if(!on){M.emit('offline');M.emit('close')}}}
+urls.forEach(function(u){var c;try{c=mqtt.connect(u,Object.assign({connectTimeout:8000,reconnectPeriod:4000},opt||{}))}catch(e){return}cs.push(c);
+c.on('connect',function(){if(subs.length)c.subscribe(subs);for(var t in ret)c.publish(t,ret[t],{retain:true,qos:1});upd();if(!first){first=1;M.emit('connect')}});
+c.on('close',upd);c.on('offline',upd);c.on('error',function(){});
+c.on('message',function(t,m){var s=new TextDecoder().decode(m),id='';if(s.charCodeAt(0)===1){var j=s.indexOf('\u0001',1);id=s.slice(1,j);s=s.slice(j+1)}if(id){if(seen[id])return;seen[id]=Date.now()}M.emit('message',t,new TextEncoder().encode(s))})});
+setInterval(function(){var n=Date.now();for(var k in seen)if(n-seen[k]>120000)delete seen[k]},30000);return M};
+
+const T='dwj/'+decodeURIComponent(location.hash.slice(1)).split('|')[0]+'/',$=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let S=null,seen=0;
+const c=mqttMulti(DWBK);
+c.on('connect',()=>{c.subscribe(T+'s');c.publish(T+'j','hi');draw()});c.on('close',()=>draw());
+c.on('message',(t,m)=>{try{S=JSON.parse(new TextDecoder().decode(m));seen=Date.now();draw()}catch(e){}});
+setInterval(()=>{if(c.connected)c.publish(T+'j','hi');const e=$('.cn');if(e){const on=c.connected&&Date.now()-seen<15000;e.className='cn'+(on?' on':'')}},4000);
+const draw=()=>{const on=c.connected;let h='<div class="top"><span class="g">الحكم</span><span class="cn'+(on?' on':'')+'">'+(on?'متصل بالشاشة':'يتصل…')+'</span></div>';
+ if(!S||!S.g){h+='<div class="e">افتحوا على الشاشة لعبة فيها جرس (ليلة الأنمي، الزبير، أسرع جواب، حزّر بالإيموجي، الجملة المخفية) أو سين جيم، وبتطلع لك هنا.</div>';$('#app').innerHTML=h;return}
+ h+='<h2 style="text-align:center">'+esc(S.g)+'</h2>';
+ if(S.sc)h+='<div class="sc">'+S.sc.map((x,i)=>'<div class="t'+i+'">'+esc(x[0])+' '+esc(x[1])+'</div>').join('')+'</div>';
+ if(S.q)h+='<div class="q">'+esc(S.q)+'</div>';
+ if(S.a)h+='<div class="a"><small>الجواب (لك بس)</small><b>'+esc(S.a)+'</b></div>';
+ if(S.w)h+='<div class="w">'+esc(S.w)+'</div>';
+ h+='<div class="bs">'+(S.b||[]).map((x,i)=>'<button class="'+esc(x[1])+'" data-i="'+i+'" '+(x[2]?'disabled':'')+'>'+esc(x[0])+'</button>').join('')+'</div>';
+ $('#app').innerHTML=h};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||!S)return;c.publish(T+'c',JSON.stringify({ts:S.ts,i:+b.dataset.i}));if(navigator.vibrate)navigator.vibrate(30)});
+</script></body></html>

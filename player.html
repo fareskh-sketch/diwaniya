@@ -38,6 +38,19 @@ h1,h2,h3,.brand{font-weight:400!important;font-synthesis:none}
 </style></head><body><div class="wrap" id="app"><p style="text-align:center;margin-top:30vh">يتصل…</p></div>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script>
 <script>
+/* اتصال بكذا سيرفر MQTT بنفس الوقت: إذا طاح واحد يكمل الباقي (2026-12-27) */
+window.mqttMulti=function(urls,opt){var H={},subs=[],ret={},seen={},cs=[],first=0;
+var M={connected:false,on:function(e,f){(H[e]=H[e]||[]).push(f);return M},emit:function(e,a,b){(H[e]||[]).forEach(function(f){try{f(a,b)}catch(x){console.warn(x)}})},
+subscribe:function(t){var a=Array.isArray(t)?t:[t];a.forEach(function(x){if(subs.indexOf(x)<0)subs.push(x)});cs.forEach(function(c){if(c.connected)c.subscribe(a)});return M},
+publish:function(t,m,o,cb){m=typeof m==='string'?m:String(m);var w=m===''?'':'\u0001'+Math.random().toString(36).slice(2,10)+'\u0001'+m;if(o&&o.retain)ret[t]=w;cs.forEach(function(c){if(c.connected)try{c.publish(t,w,o||{})}catch(e){}});if(cb)try{cb()}catch(e){}return M},
+end:function(){cs.forEach(function(c){try{c.end(true)}catch(e){}})}};
+function upd(){var on=cs.some(function(c){return c.connected});if(on!==M.connected){M.connected=on;if(!on){M.emit('offline');M.emit('close')}}}
+urls.forEach(function(u){var c;try{c=mqtt.connect(u,Object.assign({connectTimeout:8000,reconnectPeriod:4000},opt||{}))}catch(e){return}cs.push(c);
+c.on('connect',function(){if(subs.length)c.subscribe(subs);for(var t in ret)c.publish(t,ret[t],{retain:true,qos:1});upd();if(!first){first=1;M.emit('connect')}});
+c.on('close',upd);c.on('offline',upd);c.on('error',function(){});
+c.on('message',function(t,m){var s=new TextDecoder().decode(m),id='';if(s.charCodeAt(0)===1){var j=s.indexOf('\u0001',1);id=s.slice(1,j);s=s.slice(j+1)}if(id){if(seen[id])return;seen[id]=Date.now()}M.emit('message',t,new TextEncoder().encode(s))})});
+setInterval(function(){var n=Date.now();for(var k in seen)if(n-seen[k]>120000)delete seen[k]},30000);return M};
+
 const DWH=decodeURIComponent(location.hash.slice(1)).split('|'),DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
 const T='dwn/'+DWH[0]+'/',$=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -272,7 +285,7 @@ const draw=()=>{const a=$('#app');let h=`<div class="top"><b>ديوانية</b>$
 const tick=()=>{if(!S)return;[['#qclk','qp'],['#wclk','wb'],['#lclk','tl'],['#kclk','kz'],['#mclk','sm'],['#tclk','tk'],['#fclk','tf'],['#dclk','dr'],['#sclk','sh']].forEach(([q,k])=>{const e=$(q);if(e&&S[k]&&S[k].tEnd){const v=left(S[k].tEnd);e.textContent=v>99?Math.floor(v/60)+':'+String(v%60).padStart(2,'0'):v;e.classList.toggle('low',v<=5)}});const z=$('#zclk');if(z&&S.zq&&S.zq.tEnd){const v=left(S.zq.tEnd);z.textContent=v;z.classList.toggle('low',v<=5)}
   const ac=$('#aclk');if(ac&&S.ah&&S.ah.tEnd){const v=left(S.ah.tEnd);ac.textContent=v;ac.classList.toggle('low',v<=10)}};
 setInterval(tick,250);
-C=mqtt.connect(DWBK[+DWH[1]||0]||DWBK[0],{connectTimeout:8000,reconnectPeriod:3000});
+C=mqttMulti(typeof DWBK!=='undefined'?DWBK:[DWBK[+DWH[1]||0]||DWBK[0]]);
 C.on('connect',()=>{C.subscribe([T+'st',T+'p/'+id,T+'hb']);join();conn()});
 C.on('message',(t,msg)=>{let d;try{d=JSON.parse(new TextDecoder().decode(msg))}catch(e){return}
   tvSeen=Date.now();
