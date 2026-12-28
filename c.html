@@ -1,0 +1,21 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ديوانية</title></head><body style="background:#17171c;color:#fff;font:20px system-ui;text-align:center;padding-top:30vh">⏳
+<script>
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cardHTML=txt=>{const L=String(txt).split('\n');let t=L.shift(),b='',li='';const pad=/^اكتب/.test(t);if(pad)t='لوح الجواب';
+  const fl=()=>{if(li){b+='<ol>'+li+'</ol>';li=''}};
+  L.forEach(x=>{if(!x.trim())return;const m=x.match(/^(\d+)\) (.*)$/);
+    if(m){const w=m[2],f=w.match(/^(.*) \(ممنوع: (.*)\)$/);li+='<li>'+(f?esc(f[1])+'<i>ممنوع: '+esc(f[2])+'</i>':esc(w))+'</li>';return}
+    fl();b+=x[0]==='*'?'<h1>'+esc(x.slice(1))+'</h1>':'<p>'+esc(x)+'</p>'});fl();
+  return '<!doctype html><html dir=rtl><head><meta name=viewport content="width=device-width"><title>ديوانية</title><style>'
+  +'body{margin:0;padding:20px;background:#17171c;color:#fff;font:20px system-ui;text-align:center}b{color:#f4b400}'
+  +'main{max-width:420px;margin:auto;background:#fff;color:#17171c;border-radius:22px;padding:8px 16px;border-bottom:8px solid #e2482d}'
+  +'h1{color:#e2482d;font-size:46px;line-height:1.2;margin:0}ol{text-align:right;font:800 24px system-ui}li{margin:12px 0}i{display:block;font:15px system-ui;color:#e2482d}'
+  +'textarea{width:100%;font:800 34px system-ui;text-align:center;border:0}.b main{filter:blur(16px)}small{color:#999}</style></head>'
+  +'<body'+(pad?'':' class=b onclick="classList.toggle(\'b\')"')+'><b>ديوانية</b><h2>'+esc(t)+'</h2><main>'+b+(pad?'<textarea rows=3 placeholder="اكتب هنا"></textarea>':'')+'</main><p><small>'+(pad?'اكتب جوابك وارفع الجوال':'اضغط عشان تشوف أو تخفي. لا تخلي أحد يشوف شاشتك')+'</small>'};
+
+const show=t=>setTimeout(()=>{document.open();document.write(cardHTML(t));document.close()},0);
+(async()=>{try{let h=location.hash.slice(1);const z=h[0]==='z';h=h.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(h.length%4)h+='=';
+ const bin=atob(h),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+ if(z){const r=new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw')));show(await r.text())}else show(new TextDecoder().decode(u))}
+ catch(e){document.body.innerHTML='<p>ما قدرت أفتح البطاقة. اطلب من صاحب الشاشة يرسل لك الرابط مرة ثانية.</p>'}})();
+</script></body></html>

@@ -4149,14 +4149,9 @@ const b64=u8=>{let s='';for(let i=0;i<u8.length;i+=8192)s+=String.fromCharCode.a
 const QRC={};
 /* نضغط الصفحة (deflate) عشان الباركود يصير أخف. لو المتصفح ما يدعم الضغط نستخدم الطريقة العادية */
 const cardURL=async txt=>{if(QRC[txt])return QRC[txt];
-  let h=cardHTML(txt),raw=new TextEncoder().encode(h),p64=b64(raw);
-  if(p64.includes('/blob/')){raw=new TextEncoder().encode(h+' ');p64=b64(raw)}
-  let url=HP+';base64,'+p64;
-  try{if(window.CompressionStream&&window.DecompressionStream){
-    const c=b64(new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()));
-    const boot='<script>fetch("data:;base64,'+c+'").then(r=>new Response(r.body.pipeThrough(new DecompressionStream("deflate-raw"))).text()).then(t=>{document.open();document.write(t);document.close()})<\/script>';
-    const u=HP+','+boot.replace(/[<>" {}%\[\]|^`\\()]/g,ch=>'%'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(2,'0'));
-    if(!c.includes('/blob/')&&u.length<url.length)url=u}}catch(e){}
+  const B='https://fareskh-sketch.github.io/diwaniya/c.html#',u8=s=>b64(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+  const raw=new TextEncoder().encode(String(txt));let url=B+'u'+u8(raw);
+  try{if(url.length>700&&window.CompressionStream){const c=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());const z=B+'z'+u8(c);if(z.length<url.length*0.8)url=z}}catch(e){}
   return QRC[txt]=url};
 const qrBox=(s,cap,txt)=>`<div class="qrw"><div class="qr" data-t="${esc(txt||'ديوانية')}" role="img" aria-label="باركود"></div><div class="qrt"><b>${cap}</b>
   <p class="small" style="margin:6px 0 0">صوّروه بكاميرا الجوال. يفتح صفحة ديوانية بالجوال، بدون تسجيل وبدون أي برنامج.</p>
@@ -7029,9 +7024,9 @@ const fix=root=>{if(!root)return;root.querySelectorAll('*').forEach(e=>{if(!e.of
 let zq=0;const fit=()=>{const a=document.getElementById('app');if(!a)return;const vis=a.offsetParent||getComputedStyle(a).display!=='none';
   if(!vis||innerWidth<900||a.hidden){if(a.style.zoom)a.style.zoom='';return}
   const z=parseFloat(a.style.zoom)||1,nat=a.scrollHeight*z>0?(a.getBoundingClientRect().height/z):0,top=a.getBoundingClientRect().top+scrollY;if(!nat)return;
-  const need=(innerHeight-Math.max(0,top)-8)/nat;let nz=need>=1||need<.6?1:Math.max(.6,need);
+  const need=(innerHeight-Math.max(0,top)-8)/nat;let nz=need>=1||need<.45?1:Math.max(.5,need);
   if(Math.abs(nz-z)>.02){a.style.zoom=nz===1?'':nz.toFixed(3)}};
-window.__fit=fit;addEventListener('resize',()=>{clearTimeout(zq);zq=setTimeout(fit,150)});
+window.__fit=fit;{const st=document.createElement('style');st.textContent='@media (min-width:900px){#app .qrw{display:grid!important;grid-template-columns:auto minmax(0,1fr)!important;gap:18px!important;align-items:center!important;text-align:right!important}#app .qrw .qr{width:min(330px,40vh)!important}#app .qrw .qrt{text-align:right}}';document.head.appendChild(st)}addEventListener('resize',()=>{clearTimeout(zq);zq=setTimeout(fit,150)});
 let q=0;const run=()=>{q=0;try{fix(document.getElementById('app'));fix(document.getElementById('home'))}catch(e){}try{fit()}catch(e){}};
 const sch=()=>{if(!q)q=requestAnimationFrame(()=>setTimeout(run,30))};
 new MutationObserver(sch).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class']});
