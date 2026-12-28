@@ -641,7 +641,7 @@ html.dk .tile.open,html.dk .tile:disabled{background:#2e2019}
 html.dk '
   +'main{background:#2e2019;color:#d2d2da}
 </style>
-<style id="dwboot">html{background:#16202c}html:not(.esready) body{visibility:hidden}html:not(.esready)::before{content:'الديوانية';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:64px Lalezar,Tajawal,sans-serif;color:#e0a526;visibility:visible;z-index:99999}</style><script>setTimeout(function(){document.documentElement.classList.add('esready')},6000)</script>
+<style id="dwboot">html:not(.esready){background:#16202c}html:not(.esready) body{visibility:hidden}html:not(.esready)::before{content:'الديوانية';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:64px Lalezar,Tajawal,sans-serif;color:#e0a526;visibility:visible;z-index:99999}</style><script>setTimeout(function(){document.documentElement.classList.add('esready')},6000)</script>
 </head>
 <body>
 
@@ -7146,14 +7146,14 @@ window.__hard18=[];let n=0;for(const [k,arr] of Object.entries(H)){const c=CATS.
 setTimeout(()=>{try{/* fares 12-28 7PM: سين جيم بدون نزول وطلوع + كرت الأغنية (صورة المغني والاسم) + الأغاني تبدأ من المقطع المعروف */
 {const st=document.createElement('style');st.textContent=`
 @media (min-width:900px){
- #app .sjwrap:has(>.sjteams){display:grid!important;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
- #app .sjwrap>.sjq{margin:0!important;min-width:0}
- #app .sjwrap>.sjteams{display:flex!important;flex-direction:column;gap:12px;margin:0!important;position:sticky;top:8px;grid-template-columns:none!important}
- #app .sjwrap>.sjteams .sjteam{padding:10px 8px!important;min-height:0!important}
- #app .sjwrap>.sjteams .sjteam .hl small{display:none}
- #app .sjwrap .sjpic,#app .sjwrap .sjpic img,#app .sjwrap .sjpic svg{max-height:27vh}
- #app .sjwrap .sjqt{margin:6px 0!important}
- #app .sjwrap #ctl{margin-top:6px}
+ #app .sjwrap:has(>.sjq){display:grid!important;grid-template-columns:minmax(0,1fr) 240px;gap:14px;align-items:start}
+ #app .sjwrap:has(>.sjq)>.sjq{margin:0!important;min-width:0}
+ #app .sjwrap:has(>.sjq)>.sjteams{display:flex!important;flex-direction:column;gap:12px;margin:0!important;position:sticky;top:8px;grid-template-columns:none!important}
+ #app .sjwrap:has(>.sjq)>.sjteams .sjteam{padding:10px 8px!important;min-height:0!important}
+ #app .sjwrap:has(>.sjq)>.sjteams .sjteam .hl small{display:none}
+ #app .sjwrap:has(>.sjq) .sjpic,#app .sjwrap:has(>.sjq) .sjpic img,#app .sjwrap:has(>.sjq) .sjpic svg{max-height:27vh}
+ #app .sjwrap:has(>.sjq) .sjqt{margin:6px 0!important}
+ #app .sjwrap:has(>.sjq) #ctl{margin-top:6px}
 }
 #app .sjans.sgc{display:flex!important;align-items:center;justify-content:center;gap:18px;padding:10px 16px!important;text-align:right}
 #app .sjans.sgc img{width:min(150px,22vh);height:min(150px,22vh);object-fit:cover;border-radius:18px;border:3px solid #1d1412;background:#f7efe2;flex:none}
