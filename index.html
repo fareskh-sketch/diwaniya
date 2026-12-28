@@ -3807,7 +3807,7 @@ const deck=k=>{stopT();const s=D[k]||(D[k]={t:0,L:shuffle(DK[k].L),i:0,ph:'ready
   if(s.ph==='run')s.ph='ready';
   if(s.ph==='ready')h+=`<section class="qcard center"><p>الدور على</p><h3 class="name c${s.t}">${T(s.t)}</h3><p>${DK[k].rule}</p>
     <label class="fld" style="max-width:220px;margin-inline:auto">الوقت<select id="dsec">${[45,60,90].map(x=>`<option value="${x}" ${x==s.sec?'selected':''}>${x} ثانية</option>`).join('')}</select></label>
-    ${qrBox(k+'-'+s.seed,k==='tb'?'اللي يوصّف بس يصوّر':'اللي يمثّل بس يصوّر',(k==='tb'?'بدون ما تقول':'مثّلها')+'\n'+range(0,5).map(i=>{const Lx=k==='tb'?TABOO:CHAR,w=Lx[(hash(s.seed+k)%Lx.length+i*(k==='tb'?7:5))%Lx.length];return (i+1)+') '+(k==='tb'?w[0]+' (ممنوع: '+w.slice(1).join('، ')+')':w)}).join('\n'))}
+    ${qrBox(k+'-'+s.seed,k==='tb'?'اللي يوصّف بس يصوّر':'اللي يمثّل بس يصوّر',(k==='tb'?'بدون ما تقول':'مثّلها')+'\n'+range(0,15).map(i=>{const Lx=k==='tb'?TABOO:CHAR,w=Lx[(hash(s.seed+k)%Lx.length+i*(k==='tb'?7:5))%Lx.length];return (i+1)+') '+(k==='tb'?w[0]+' (ممنوع: '+w.slice(1).join('، ')+')':w)}).join('\n'))}
     <div class="row"><button class="btn go big" data-act="dkGo" data-k="${k}" data-m="ph">ابدأ (الكلمات بالجوال)</button><button class="btn ghost" data-act="dkGo" data-k="${k}" data-m="tv">على الشاشة</button></div></section>`;
   else h+=`<section class="qcard center"><h3>خلص الوقت</h3><p><b class="c${s.t}">${T(s.t)}</b> جاب ${s.got} ${s.got===1?'نقطة':'نقاط'}</p><button class="btn go big" data-act="dkNext" data-k="${k}">دور ${T(1-s.t)}</button></section>`;
   app.innerHTML=h};
@@ -4298,7 +4298,7 @@ let BK=null;
 const bkDraw=()=>{const k=BK,c=$('#bkc'),w=$('#bkw');if(c)c.innerHTML=`<span class="ok-t">${k.ok} ✓</span> <span class="no-t">${k.sk} ✕</span>`;if(w)w.textContent=bkWord(k.seed,k.i)};
 R.bk=()=>{stopT();BK=BK||{turn:0,ph:'ready',sec:60};const k=BK;if(k.ph==='run')k.ph='ready';if(!k.seed)k.seed=rnd4();
   app.innerHTML=hdr('بدون كلام')+cbar('bk')+`<section class="qcard center">${k.ph==='ready'?`<p>دور</p><h3 class="name c${k.turn}">${T(k.turn)}</h3>
-    <p>واحد يمثّل أكثر عدد كلمات يقدر بدون كلام ولا أصوات، وفريقه يحزر. الكلمات تطلع على جواله.</p>${qrBox('bk-'+k.seed,'اللي يمثّل بس يصوّر','بدون كلام\n'+range(0,7).map(i=>(i+1)+') '+bkWord(k.seed,i)).join('\n'))}
+    <p>واحد يمثّل أكثر عدد كلمات يقدر بدون كلام ولا أصوات، وفريقه يحزر. الكلمات تطلع على جواله.</p>${qrBox('bk-'+k.seed,'اللي يمثّل بس يصوّر','بدون كلام\n'+range(0,20).map(i=>(i+1)+') '+bkWord(k.seed,i)).join('\n'))}
     <label class="fld" style="max-width:220px;margin-inline:auto">الوقت<select id="bks">${[60,90,120].map(x=>`<option value="${x}" ${x==k.sec?'selected':''}>${x} ثانية</option>`).join('')}</select></label>
     <div class="row"><button class="btn go big" data-act="bkGo" data-m="ph">ابدأ (الكلمات بالجوال)</button><button class="btn ghost" data-act="bkGo" data-m="tv">بدون جوال</button></div>`
   :`<h3>خلص الوقت</h3><p><b class="c${k.turn}">${T(k.turn)}</b> جاب <b>${k.ok}</b> وتخطّى ${k.sk}</p><button class="btn go big" data-act="bkNext">دور ${T(1-k.turn)}</button>`}</section>`};
@@ -4427,7 +4427,7 @@ A.whPre=d=>{WH.o=d.v==='p'&&S.players.length>=2?S.players.slice():WDEF.slice();W
 let DR=null;
 R.dr=()=>{stopT();DR=DR||{turn:0,ph:'ready',seed:rnd4(),i:0,got:0};const k=DR;if(k.ph==='run')k.ph='ready';
   let h=hdr('ارسم وخمّن')+bar('dr');
-  if(k.ph==='ready')h+=`<section class="qcard center"><p>دور</p><h3 class="name c${k.turn}">${T(k.turn)}</h3><p>واحد يرسم على الشاشة (بالماوس أو اللمس)، والكلمة على جواله. ممنوع الكتابة والحروف!</p>${qrBox('dr-'+k.seed,'اللي يرسم بس يصوّر','ارسم وخمّن\n'+range(0,5).map(i=>(i+1)+') '+drWord(k.seed,i)).join('\n'))}
+  if(k.ph==='ready')h+=`<section class="qcard center"><p>دور</p><h3 class="name c${k.turn}">${T(k.turn)}</h3><p>واحد يرسم على الشاشة (بالماوس أو اللمس)، والكلمة على جواله. ممنوع الكتابة والحروف!</p>${qrBox('dr-'+k.seed,'اللي يرسم بس يصوّر','ارسم وخمّن\n'+range(0,20).map(i=>(i+1)+') '+drWord(k.seed,i)).join('\n'))}
     <div class="row"><button class="btn go big" data-act="drGo">ابدأ 60 ثانية</button></div></section>`;
   else h+=`<section class="qcard center"><h3>خلص الوقت</h3><p><b class="c${k.turn}">${T(k.turn)}</b> جاب ${k.got}</p><button class="btn go big" data-act="drNext">دور ${T(1-k.turn)}</button></section>`;
   app.innerHTML=h};
@@ -7214,6 +7214,22 @@ const sync=()=>{const tr=document.querySelector('#app .sjsetup .sjtray');if(!tr)
   if(go&&!b){b=document.createElement('button');b.className='btn go big sjtgo';b.dataset.act='sjNext';b.textContent='ابدأ ▶';tr.appendChild(b)}else if(!go&&b)b.remove()};
 new MutationObserver(sync).observe(document.getElementById('app'),{childList:true,subtree:true});sync();
 window.__sjp=1}catch(e){console.warn('sjp',e)}},108);
+setTimeout(()=>{try{
+/* fares 12-28 9:33PM: «تخطّي» ما يصير. In phone-word mode (بدون ما تقول، مثّلها، بدون كلام) the TV skip only counted and the phone list had 5-7 words. Now the TV shows «الكلمة رقم N» (same number as the phone list), skip/correct move it, lists have 15-20 words, and after the list ends the word shows on the TV. */
+const PN=15;
+const _card=dkCard;
+window.__skp=1;
+const dkShow=k=>{const s=D[k];const c=document.getElementById('card');if(!c)return;
+  if(s.phone&&(s.pi||0)<PN){c.innerHTML=`<div class="card"><p class="mut" style="margin:0">شوفها بجوال ${k==='tb'?'اللي يوصّف':'اللي يمثّل'}</p><div class="word">الكلمة رقم ${(s.pi||0)+1}</div></div>`;const g=document.getElementById('got');if(g)g.textContent=s.got;return}
+  if(s.phone){s.phone=false}_card(k)};
+const _go=A.dkGo;A.dkGo=d=>{const s=D[d.k];if(s)s.pi=0;_go(d);dkShow(d.k)};
+const _hit=A.dkHit;A.dkHit=d=>{const s=D[d.k];if(!s||s.ph!=='run')return;const ph=s.phone;_hit(d);if(ph){s.pi=(s.pi||0)+1}dkShow(d.k)};
+const _bd=bkDraw;const bkShow=()=>{_bd();const k=BK;if(!k||!k.phone)return;const n=document.getElementById('bkph');if(!n)return;
+  if(k.i<20)n.innerHTML=`<div class="card"><p class="mut" style="margin:0">شوفها بجوال اللي يمثّل</p><div class="word sm">الكلمة رقم ${k.i+1}</div></div>`;else n.innerHTML=`<div class="card"><div class="word sm">${esc(bkWord(k.seed,k.i))}</div></div>`};
+const _bg=A.bkGo;A.bkGo=d=>{_bg(d);const m=[...document.querySelectorAll('#app .qcard p.mut')].find(p=>/الكلمات على جوال/.test(p.textContent));if(m){const x=document.createElement('div');x.id='bkph';m.replaceWith(x)}bkShow()};
+const _bh=A.bkHit;A.bkHit=d=>{_bh(d);bkShow()};
+}catch(e){console.warn('skp',e)}},109);
+
 
 
 
