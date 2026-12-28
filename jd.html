@@ -9,8 +9,8 @@ h1,h2,.g{font-family:Lalezar,sans-serif;font-weight:400;margin:0}.top{display:fl
 .bs{display:flex;flex-wrap:wrap;gap:8px}.bs button{flex:1 1 30%;min-height:52px;border:2px solid #f7efe2;border-radius:14px;background:#2b3a4c;color:#fff;font:800 17px Tajawal,sans-serif;padding:8px}
 .bs button.ok{background:#2e9e4f;flex-basis:45%;min-height:70px;font-size:24px}.bs button.no{background:#e5482f;flex-basis:45%;min-height:70px;font-size:24px}.bs button.t0{background:#e5482f;flex-basis:45%;min-height:64px}.bs button.t1{background:#3b6fe0;flex-basis:45%;min-height:64px}.bs button.go{background:#ffc93c;color:#1d1a16}
 .bs button:disabled{opacity:.35}.e{text-align:center;padding:30px 10px;color:#f7efe2cc}</style></head><body><div id="app"><div class="e">يتصل…</div></div>
-<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"></script><script>
-const DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+<script src="mqtt.min.js?v=5170"></script><script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"><\/script>')</script><script>
+const DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 /* اتصال بكذا سيرفر MQTT بنفس الوقت: إذا طاح واحد يكمل الباقي (2026-12-27) */
 window.mqttMulti=function(urls,opt){var H={},subs=[],ret={},seen={},cs=[],first=0;
 var M={connected:false,on:function(e,f){(H[e]=H[e]||[]).push(f);return M},emit:function(e,a,b){(H[e]||[]).forEach(function(f){try{f(a,b)}catch(x){console.warn(x)}})},
@@ -39,4 +39,8 @@ const draw=()=>{const on=c.connected;let h='<div class="top"><span class="g">ا�
  h+='<div class="bs">'+(S.b||[]).map((x,i)=>'<button class="'+esc(x[1])+'" data-i="'+i+'" '+(x[2]?'disabled':'')+'>'+esc(x[0])+'</button>').join('')+'</div>';
  $('#app').innerHTML=h};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||!S)return;c.publish(T+'c',JSON.stringify({ts:S.ts,i:+b.dataset.i}));if(navigator.vibrate)navigator.vibrate(30)});
-</script></body></html>
+</script><script>/* لو تأخر الاتصال */(function(){var t0=Date.now();function bad(){var b=document.body&&document.body.innerText||'';return /يتصل|مو متصلة/.test(b)}
+function bar(){if(document.getElementById('dwwd'))return;var d=document.createElement('div');d.id='dwwd';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#e0a526;color:#1d1412;border:3px solid #1d1412;border-radius:16px;padding:12px;font:800 17px Tajawal,system-ui,sans-serif;text-align:center;direction:rtl;box-shadow:0 8px 24px #0007';
+d.innerHTML='الاتصال متأخر شوي… تأكدوا إن صفحة الشاشة مفتوحة<br><button id="dwwdr" style="margin-top:8px;font:900 18px Tajawal,system-ui,sans-serif;padding:10px 18px;border-radius:12px;border:2px solid #1d1412;background:#1d1412;color:#f3ead8">🔄 حاول مرة ثانية</button><div style="font-weight:600;font-size:14px;margin-top:6px">إذا ما ضبط: بدّل بين الواي فاي وبيانات الجوال، أو العبوا «بنفس الشاشة»</div>';
+document.body.appendChild(d);document.getElementById('dwwdr').onclick=function(){location.reload()}}
+setInterval(function(){var e=document.getElementById('dwwd');if(bad()){if(Date.now()-t0>10000)bar()}else if(e)e.remove()},1000)})();</script></body></html>
