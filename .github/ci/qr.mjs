@@ -6,6 +6,7 @@ const SITE = 'https://fareskh-sketch.github.io/diwaniya/';
 const W = ms => new Promise(r => setTimeout(r, ms));
 const out = [];
 const log = (...a) => { const s = a.join(' '); console.log(s); out.push(s); };
+{const r=await fetch(SITE+'mqtt.min.js');log('- مكتبة الاتصال من الموقع: '+r.status+' '+((await r.text()).length)+'B')}
 const BROKERS = ['wss://public:public@public.cloud.shiftr.io', 'wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt', 'wss://mqtt.eclipseprojects.io:443/mqtt', 'wss://test.mosquitto.org:8081/mqtt', 'wss://broker.emqx.io:8084/mqtt?x=443'];
 async function probe(u, size) {
   return new Promise(res => {
@@ -76,6 +77,8 @@ async function e2e(label, args) {
 await e2e('عادي', []);
 await e2e('لو سيرفر shiftr طاح', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0']);
 await e2e('لو shiftr و emqx طاحوا', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0, MAP broker.emqx.io 0.0.0.0']);
+await e2e('لو طاحت كل السيرفرات إلا واحد (mosquitto)', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0, MAP broker.emqx.io 0.0.0.0, MAP broker.hivemq.com 0.0.0.0']);
+await e2e('لو jsdelivr طاح', ['--host-resolver-rules=MAP cdn.jsdelivr.net 0.0.0.0']);
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join('\n') + '\n');
 fs.writeFileSync('qr-report.md', out.join('\n') + '\n');
 process.exit(0);
