@@ -1,5 +1,5 @@
 // فحص الباركود الحقيقي: سيرفرات MQTT + صفحات الموقع المنشور (توب 10، ألعاب الجوال، حكم سين جيم)
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox, devices } from 'playwright';
 import mqtt from 'mqtt';
 import fs from 'fs';
 const SITE = 'https://fareskh-sketch.github.io/diwaniya/';
@@ -22,9 +22,11 @@ async function probe(u, size) {
 log('## 1) سيرفرات الاتصال');
 for (const u of [...new Set(BROKERS.map(x => x.replace('?x=443', '')))]) for (const sz of [1000, 20000]) log(`- ${u.replace(/public:public@/, '')} (${sz}B): ${await probe(u, sz)}`);
 
-async function e2e(label, args) {
+async function e2e(label, args, eng) {
   log(`\n## 2) الموقع الحقيقي: ${label}`);
   const b = await chromium.launch({ args }); const errs = [];
+  const pb = eng === 'webkit' ? await webkit.launch() : eng === 'firefox' ? await firefox.launch() : null;
+  const phone = async () => pb ? (await pb.newContext(eng === 'webkit' ? devices['iPhone 13'] : devices['Pixel 7'] ? { viewport: { width: 412, height: 915 } } : {})).newPage() : b.newPage({ viewport: { width: 390, height: 844 } });
   try {
     const art = await b.newPage(); await art.goto(SITE + '?ci=' + Date.now()); await W(2500);
     // توب 10
@@ -33,7 +35,7 @@ async function e2e(label, args) {
     let t0 = Date.now(); await tv.setContent(tvh);
     let jl = ''; while (!jl && Date.now() - t0 < 30000) { await W(250); jl = await tv.$eval('#jl', e => e.value).catch(() => '') }
     log(`- توب 10: رابط الحكم جاهز بعد ${Date.now() - t0}ms`);
-    const jd = await b.newPage({ viewport: { width: 390, height: 844 } }); jd.on('pageerror', e => errs.push('judge ' + e.message));
+    const jd = await phone(); jd.on('pageerror', e => errs.push('judge ' + e.message));
     t0 = Date.now(); await jd.goto(jl); let ok = 0;
     while (Date.now() - t0 < 30000) { await W(250); if ((await jd.evaluate(() => document.body.innerText)).includes('متصلة ✓')) { ok = 1; break } }
     log(`- توب 10: جوال الحكم ${ok ? 'اتصل' : 'ما اتصل ❌'} بعد ${Date.now() - t0}ms`);
@@ -50,7 +52,7 @@ async function e2e(label, args) {
     log(`- ألعاب الجوال: الباركود جاهز بعد ${Date.now() - t0}ms`);
     const names = ['فارس', 'خالد', 'سعد', 'نايف'];
     for (const n of names) {
-      const ph = await b.newPage({ viewport: { width: 390, height: 844 } }); ph.on('pageerror', e => errs.push('phone ' + e.message));
+      const ph = await phone(); ph.on('pageerror', e => errs.push('phone ' + e.message));
       const t1 = Date.now(); await ph.goto(pl); let inp = null;
       while (Date.now() - t1 < 30000 && !inp) { await W(250); inp = await ph.$('input') }
       if (inp) { await inp.fill(n); await (await ph.$('button')).click(); log(`- جوال ${n}: صفحة الدخول جاهزة بعد ${Date.now() - t1}ms`) } else log(`- جوال ${n}: ما فتح ❌`);
@@ -64,7 +66,7 @@ async function e2e(label, args) {
     await art.evaluate(() => __dwA.open({ k: 'zb' })); await W(600);
     await art.evaluate(() => __dwA.jdOpen()); let u = ''; t0 = Date.now();
     while (!u && Date.now() - t0 < 20000) { await W(250); u = await art.evaluate(() => (window.__jd && __jd.url) || '') }
-    const ph = await b.newPage({ viewport: { width: 390, height: 844 } }); ph.on('pageerror', e => errs.push('jd ' + e.message));
+    const ph = await phone(); ph.on('pageerror', e => errs.push('jd ' + e.message));
     t0 = Date.now(); await ph.goto(u); let got = 0;
     while (Date.now() - t0 < 30000) { await W(250); if (await ph.$('[data-i]')) { got = 1; break } }
     log(`- حكم الجرس: الجوال ${got ? 'اتصل وطلعت الأزرار' : 'ما اتصل ❌'} بعد ${Date.now() - t0}ms`);
@@ -72,13 +74,15 @@ async function e2e(label, args) {
       log(`- حكم الجرس: بعد الضغط الشاشة: ${(await art.evaluate(() => document.querySelector('.who')?.innerText || '')).slice(0, 50)}`) }
   } catch (e) { log('❌ خطأ: ' + e.message) }
   log(`- أخطاء الصفحات: ${errs.length ? errs.join(' | ') : 'ولا خطأ'}`);
-  await b.close();
+  await b.close(); if (pb) await pb.close();
 }
 await e2e('عادي', []);
 await e2e('لو سيرفر shiftr طاح', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0']);
 await e2e('لو shiftr و emqx طاحوا', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0, MAP broker.emqx.io 0.0.0.0']);
 await e2e('لو طاحت كل السيرفرات إلا واحد (mosquitto)', ['--host-resolver-rules=MAP public.cloud.shiftr.io 0.0.0.0, MAP broker.emqx.io 0.0.0.0, MAP broker.hivemq.com 0.0.0.0']);
 await e2e('لو jsdelivr طاح', ['--host-resolver-rules=MAP cdn.jsdelivr.net 0.0.0.0']);
+await e2e('جوالات آيفون (Safari)', [], 'webkit');
+await e2e('جوالات بمتصفح فايرفوكس', [], 'firefox');
 if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join('\n') + '\n');
 fs.writeFileSync('qr-report.md', out.join('\n') + '\n');
 process.exit(0);
