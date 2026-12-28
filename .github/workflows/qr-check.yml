@@ -1,0 +1,25 @@
+name: فحص الباركود
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 13 * * *'
+jobs:
+  qr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: install
+        run: |
+          mkdir -p /tmp/ci && cd /tmp/ci && npm init -y >/dev/null && npm i mqtt@5 playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: run
+        run: |
+          cp .github/ci/qr.mjs /tmp/ci/ && cd /tmp/ci && node qr.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: qr-report
+          path: /tmp/ci/qr-report.md
