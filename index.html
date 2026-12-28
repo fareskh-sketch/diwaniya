@@ -641,6 +641,7 @@ html.dk .tile.open,html.dk .tile:disabled{background:#2e2019}
 html.dk '
   +'main{background:#2e2019;color:#d2d2da}
 </style>
+<style id="dwboot">html{background:#16202c}html:not(.esready) body{visibility:hidden}html:not(.esready)::before{content:'الديوانية';position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font:64px Lalezar,Tajawal,sans-serif;color:#e0a526;visibility:visible;z-index:99999}</style><script>setTimeout(function(){document.documentElement.classList.add('esready')},6000)</script>
 </head>
 <body>
 
@@ -7440,8 +7441,8 @@ const run=()=>{const g=document.getElementById('esGames');
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('dw-hmf',cur)}catch(e){}apply()})}
   const pt=document.querySelector('#ptyhero .pkh-t');if(pt&&!pt.querySelector('.mkp')){const n=document.createElement('p');n.className='mkp';n.style.cssText='margin:4px 0 0;font:700 17px Tajawal,sans-serif';n.textContent='صوّروا الباركود بجوالاتكم';pt.appendChild(n)}
   apply()};
-const go=()=>{run();new MutationObserver(()=>{if(document.getElementById('esGames')&&(!document.querySelector('.mkchips')||!document.querySelector('#ptyhero .mkp')))run()}).observe(document.body,{childList:true,subtree:true})};
-if(document.readyState==='complete')setTimeout(go,300);else addEventListener('load',()=>setTimeout(go,300));
+const go=()=>{run();document.documentElement.classList.add('esready');new MutationObserver(()=>{if(document.getElementById('esGames')&&(!document.querySelector('.mkchips')||!document.querySelector('#ptyhero .mkp')))run()}).observe(document.body,{childList:true,subtree:true})};
+if(document.readyState==='complete')setTimeout(go,90);else addEventListener('load',()=>setTimeout(go,90));
 })();
 </script>
 
