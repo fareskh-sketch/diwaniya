@@ -1,0 +1,28 @@
+<!doctype html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ادخل برقم · ديوانية</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#16202c;color:#f7efe2;font:18px Tajawal,system-ui,sans-serif;text-align:center;padding:30px 16px}
+h1{color:#e0a526;font-size:34px;margin:10px 0}input{width:min(320px,90%);font:800 44px system-ui;text-align:center;letter-spacing:12px;padding:12px;border-radius:18px;border:3px solid #e0a526;background:#fff;color:#1d1412}
+button{margin-top:16px;width:min(320px,90%);font:800 24px Tajawal,system-ui,sans-serif;padding:14px;border-radius:18px;border:3px solid #f7efe2;background:#2e9e4f;color:#fff}#m{min-height:2.5em;margin-top:14px;color:#ffc93c;font-weight:800}</style></head>
+<body><h1>ديوانية</h1><p>اكتب الرقم اللي على الشاشة</p><input id="c" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" placeholder="••••"><br><button id="go">ادخل</button><p id="m"></p>
+<script src="mqtt.min.js?v=5170"></script><script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"><\/script>')</script>
+<script>
+/* اتصال بكذا سيرفر MQTT بنفس الوقت: إذا طاح واحد يكمل الباقي (2026-12-27) */
+window.mqttMulti=function(urls,opt){var H={},subs=[],ret={},seen={},cs=[],first=0;
+var M={connected:false,on:function(e,f){(H[e]=H[e]||[]).push(f);return M},emit:function(e,a,b){(H[e]||[]).forEach(function(f){try{f(a,b)}catch(x){console.warn(x)}})},
+subscribe:function(t){var a=Array.isArray(t)?t:[t];a.forEach(function(x){if(subs.indexOf(x)<0)subs.push(x)});cs.forEach(function(c){if(c.connected)c.subscribe(a)});return M},
+publish:function(t,m,o,cb){m=typeof m==='string'?m:String(m);var w=m===''?'':'\u0001'+Math.random().toString(36).slice(2,10)+'\u0001'+m;if(o&&o.retain)ret[t]=w;cs.forEach(function(c){if(c.connected)try{c.publish(t,w,o||{})}catch(e){}});if(cb)try{cb()}catch(e){}return M},
+end:function(){cs.forEach(function(c){try{c.end(true)}catch(e){}})}};
+function upd(){var on=cs.some(function(c){return c.connected});if(on!==M.connected){M.connected=on;if(!on){M.emit('offline');M.emit('close')}}}
+urls.forEach(function(u){var c;try{c=mqtt.connect(u,Object.assign({connectTimeout:8000,reconnectPeriod:4000},opt||{}))}catch(e){return}cs.push(c);
+c.on('connect',function(){if(subs.length)c.subscribe(subs);for(var t in ret)c.publish(t,ret[t],{retain:true,qos:1});upd();if(!first){first=1;M.emit('connect')}});
+c.on('close',upd);c.on('offline',upd);c.on('error',function(){});
+c.on('message',function(t,m){var s=new TextDecoder().decode(m),id='';if(s.charCodeAt(0)===1){var j=s.indexOf('\u0001',1);id=s.slice(1,j);s=s.slice(j+1)}if(id){if(seen[id])return;seen[id]=Date.now()}M.emit('message',t,new TextEncoder().encode(s))})});
+setInterval(function(){var n=Date.now();for(var k in seen)if(n-seen[k]>120000)delete seen[k]},30000);return M};
+const BK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const $=s=>document.querySelector(s),c=$('#c'),m=$('#m');let C=null,t=null;
+const go=()=>{const v=(c.value||'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/\D/g,'');if(v.length!==4){m.textContent='الرقم أربع خانات';return}
+ m.textContent='⏳ يدوّر على الشاشة…';try{if(C)C.end()}catch(e){}C=mqttMulti(BK);C.subscribe('dwc/'+v);
+ C.on('message',(tp,msg)=>{const u=new TextDecoder().decode(msg);if(/^https:\/\/fareskh-sketch\.github\.io\/diwaniya\//.test(u)){clearTimeout(t);m.textContent='✓ لقيناها';location.href=u}});
+ clearTimeout(t);t=setTimeout(()=>{m.textContent='ما لقيت الشاشة. تأكد من الرقم وإن الشاشة مفتوحة، وجرّب مرة ثانية'},12000)};
+$('#go').onclick=go;c.addEventListener('keydown',e=>{if(e.key==='Enter')go()});c.addEventListener('input',()=>{if(c.value.replace(/\D/g,'').length===4)go()});
+const h=location.hash.slice(1);if(/^\d{4}$/.test(h)){c.value=h;go()}else c.focus();
+</script></body></html>
