@@ -24,6 +24,7 @@ input{width:100%;font:700 18px Tajawal,system-ui,sans-serif;padding:12px;border-
 #bz.me{filter:none;opacity:1;animation:p .6s infinite alternate}@keyframes p{to{box-shadow:0 14px 0 #1d1412,0 0 0 12px #e0a526}}
 .msg{font-size:20px;font-weight:800;text-align:center;min-height:56px}
 .mut{color:#6b5d50;font-size:14px;text-align:center}
+.qc{width:100%;background:#fffaf0;border:3px solid #1d1412;border-radius:16px;box-shadow:4px 4px 0 #1d1412;padding:10px 12px;text-align:center}.qc small{display:block;color:#8c1c1f;font-weight:800;font-size:14px}.qc b{font-size:19px;line-height:1.35}
 .lnk{background:none;border:0;color:#8c1c1f;font:700 15px Tajawal,system-ui,sans-serif;text-decoration:underline}
 </style></head><body><div id="app"><h1>جرس سين جيم</h1><span class="cn" id="cn">يتصل…</span><div id="v"></div></div>
 <script>
@@ -43,7 +44,7 @@ setInterval(function(){var n=Date.now();for(var k in seen)if(n-seen[k]>120000)de
 const DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 const H=decodeURIComponent(location.hash.slice(1)).split('|'),ROOM=(H[0]||'').replace(/[^a-z0-9]/g,''),TN=[H[1]||'الفريق الأول',H[2]||'الفريق الثاني'];
 const T='dwsb/'+ROOM+'/';
-let ME={id:'',t:-1,n:''},ST={st:'idle',w:-1,n:'',q:0,x:[]},sent=-1,C=null,on=0;
+let ME={id:'',t:-1,n:''},ST={st:'idle',w:-1,n:'',q:0,x:[],qt:'',cn:''},sent=-1,C=null,on=0;
 try{ME.id=localStorage.getItem('dw-sjbid')||'';ME.t=+(localStorage.getItem('dw-sjbt-'+ROOM)??-1);ME.n=localStorage.getItem('dw-sjbn')||''}catch(e){}
 if(!ME.id){ME.id=Math.random().toString(36).slice(2,10);try{localStorage.setItem('dw-sjbid',ME.id)}catch(e){}}
 if(!(ME.t===0||ME.t===1))ME.t=-1;
@@ -60,8 +61,8 @@ function draw(){
   else if(ST.st==='lock')m=mine?`🔔 ${esc(TN[ST.w])} ضغطوا أول${ST.n?' ('+esc(ST.n)+')':''}! جاوبوا`:`${esc(TN[ST.w])} ضغطوا قبلكم`;
   else if(ST.st==='done')m='انتهى السؤال';
   else m='انتظروا السؤال الجاي';
-  v.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><span class="pill t${ME.t}">${esc(TN[ME.t])}${ME.n?' · '+esc(ME.n):''}</span>
-  <button id="bz" class="t${ME.t} ${mine?'me':''}" ${open?'':'disabled'}>🔔 اضغط<small>${open?'الحين!':'انتظر'}</small></button>
+  v.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><span class="pill t${ME.t}">${esc(TN[ME.t])}${ME.n?' · '+esc(ME.n):''}</span>${ST.qt&&ST.st!=='idle'?`<div class="qc"><small>${esc(ST.cn||'')}</small><b>${esc(ST.qt)}</b></div>`:''}
+  <button id="bz" class="t${ME.t} ${mine?'me':''}" ${open?'':'disabled'}>🔔 اضغط<small>${open?'الحين!':mine?'جاوبوا!':'انتظر'}</small></button>
   <p class="msg">${m}</p><p class="mut">أول واحد يضغط بعد ما يطلع السؤال ياخذه لفريقه</p><button class="lnk" id="chg">غيّر الفريق</button></div>`;
   const b=document.getElementById('bz');b.addEventListener('pointerdown',press);
   document.getElementById('chg').onclick=()=>{ME.t=-1;draw()};
@@ -70,7 +71,7 @@ function press(e){if(e)e.preventDefault();if(!(ST.st==='open'&&!(ST.x||[]).inclu
   if(C)C.publish(T+'p',JSON.stringify({id:ME.id,t:ME.t,n:ME.n,q:ST.q,at:Date.now()}));draw()}
 function con(){if(!ROOM){draw();return}C=mqttMulti(DWBK);C.subscribe(T+'s');
   C.on('connect',()=>{on=1;hello();draw()});C.on('close',()=>{on=C.connected?1:0;draw()});
-  C.on('message',(t,m)=>{if(t!==T+'s')return;try{const d=JSON.parse(new TextDecoder().decode(m));if(d&&typeof d==='object'){ST=Object.assign({st:'idle',w:-1,n:'',q:0,x:[]},d);if(d.tn)TN.splice(0,2,...d.tn);draw()}}catch(e){}})}
+  C.on('message',(t,m)=>{if(t!==T+'s')return;try{const d=JSON.parse(new TextDecoder().decode(m));if(d&&typeof d==='object'){ST=Object.assign({st:'idle',w:-1,n:'',q:0,x:[],qt:'',cn:''},d);if(d.tn)TN.splice(0,2,...d.tn);draw()}}catch(e){}})}
 setInterval(hello,5000);
 draw();
 (function go(){if(window.mqtt)return con();setTimeout(go,150)})();

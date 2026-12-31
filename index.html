@@ -7326,7 +7326,7 @@ const TP='dwsb/'+BZ.room+'/';
 const url=()=>'https://fareskh-sketch.github.io/diwaniya/sjb.html#'+BZ.room+'|'+encodeURIComponent(T(0))+'|'+encodeURIComponent(T(1));
 const cnt=t=>{const n=Date.now();return Object.values(BZ.P).filter(p=>p.t===t&&n-p.ts<16000).length};
 const live=()=>SJ&&SJ.bz&&SJ.ph==='q'&&SJ.bzs&&SJ.q&&!CATS[SJ.q.c].m;
-const state=()=>{const b=live()?SJ.bzs:null;return JSON.stringify({st:b?b.st:'idle',w:b?b.w:-1,n:b?b.n:'',q:b?b.q:0,x:b?b.x:[],tn:[T(0),T(1)]})};
+const state=()=>{const b=live()?SJ.bzs:null;let qt='',cn='';if(b){try{const Q=CATS[SJ.q.c].q[SJ.q.k];qt=String(Q[0]||'').slice(0,240);cn=CATS[SJ.q.c].n+' · '+VAL[SJ.q.k]}catch(e){}}return JSON.stringify({st:b?b.st:'idle',w:b?b.w:-1,n:b?b.n:'',q:b?b.q:0,x:b?b.x:[],tn:[T(0),T(1)],qt,cn})};
 const pub=()=>{if(BZ.c)try{BZ.c.publish(TP+'s',state(),{retain:true,qos:1})}catch(e){}};
 const con=()=>{if(BZ.c||BZ.on)return;BZ.on=1;const go=()=>{try{const c=mqttMulti(EXT_OPT.brokers);BZ.c=c;c.subscribe([TP+'p',TP+'h']);
     c.on('connect',()=>{pub();strip()});
