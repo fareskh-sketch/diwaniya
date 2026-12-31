@@ -6416,6 +6416,130 @@ A.jgR=d=>{const S=JG;if(+d.v){S.st[S.t]++;sc('jg')[S.t]+=100;S.res='نجا! +100
 HOW.jg=[["🙃","الفكرة","أسئلة سهلة مرة، بس القانون: لازم تجاوب غلط!"],["⏱️","اللعب","اللاعب ينسأل، ولازم يجاوب جواب غلط خلال 3 ثواني. إذا جاوب صح أو تأخر يطيح والدور ينتقل."],["🏆","النقاط","كل سؤال ينجو منه الفريق = 100."]];
 
 }catch(e){console.warn('g11',e)}
+try{/* fares 12-31 11:40PM «الي تشوفه بس لاتغير توب ١٠»: ألعاب جديدة بفكرة من موقع الاستراحة: «دقّق» و«طابق» و«مسيرة لاعب» */
+let DQ=null,TQ=null,MC=null;
+const gNext=(k,L)=>{let u=[];try{u=JSON.parse(localStorage.getItem('dw-'+k)||'[]')}catch(e){}let c=L.map((x,i)=>i).filter(i=>!u.includes(i));if(!c.length){u=[];c=L.map((x,i)=>i)}const i=c[Math.floor(Math.random()*c.length)];u.push(i);try{localStorage.setItem('dw-'+k,JSON.stringify(u.slice(-300)))}catch(e){}return i};
+const rnd=n=>Math.floor(Math.random()*n),shf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+document.head.insertAdjacentHTML('beforeend',`<style id="g12css">
+.dqg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(52vh,92vw,460px);margin:10px auto}
+.dqc{position:relative;aspect-ratio:1;border:3px solid #1d1412;border-radius:10px;display:grid;place-items:center;font-size:min(9vh,64px);box-shadow:4px 4px 0 #1d1412}
+.dqc i{position:absolute;top:3px;inset-inline-start:6px;font:900 14px/1 Cairo,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 3px #000}
+.dqc.hid{background:#3a2a22!important;color:#fff;font:900 min(7vh,48px) Lalezar,Cairo,sans-serif}
+.dqo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px;margin:10px auto}
+.dqo div{border:3px solid #1d1412;border-radius:10px;background:#fffaf0;color:#1d1412;padding:10px;font:900 clamp(22px,3.4vw,38px) Cairo,sans-serif;text-align:center}
+.dqo div.ok{background:#2e9d4a;color:#fff}
+.dqt{font:900 clamp(40px,8vh,80px) Lalezar,Cairo,sans-serif;text-align:center;margin:4px 0}
+.mcl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin:14px auto;max-width:980px;direction:rtl}
+.mcl .cl{border:3px solid #1d1412;border-radius:10px;background:#fffaf0;color:#1d1412;padding:10px 16px;font:900 clamp(20px,2.8vw,32px) Cairo,sans-serif;box-shadow:4px 4px 0 #1d1412}
+.mcl .cl.q{background:#3a2a22;color:#fff}.mcl .ar{font-size:26px;font-weight:900}
+.mcn{font:900 clamp(34px,6vw,70px) Lalezar,Cairo,sans-serif;text-align:center;color:#c8102e;margin:6px 0}
+.tqm{display:flex;gap:8px;justify-content:center;margin:6px 0}
+</style>`);
+
+/* ---------- دقّق ---------- */
+const DQE=['🍎','🚗','⭐','🐪','🌙','⚽','🔑','🎈','☕','🦅','🌴','📱','🎁','🐟','🏠','✈️','🍉','👑','🎸','🧸'];
+const DQC=[['أحمر','#e53935'],['أزرق','#1e63d6'],['أخضر','#2e9d4a'],['أصفر','#f4c20d'],['بنفسجي','#8e44ad'],['برتقالي','#f57c00']];
+const dqScene=()=>{const em=shf(DQE),rep=em[0],R=2+rnd(2),cells=shf([...Array(R).fill(rep),...em.slice(1,10-R)]).map(e=>({e,c:rnd(DQC.length)}));return {cells,rep,R,pool:em}};
+const opt4=(ans,others)=>shf([ans,...shf(others.filter(x=>x!==ans)).slice(0,3)]);
+const dqQs=s=>{const C=s.cells,uniq=C.filter(x=>C.filter(y=>y.e===x.e).length===1),out=[];
+  const n=rnd(9);out.push({q:`وش كان بالمربع رقم ${n+1}؟`,a:C[n].e,o:opt4(C[n].e,[...C.map(x=>x.e),...s.pool.slice(10)])});
+  const T=[()=>({q:`كم مرة طلع ${s.rep}؟`,a:String(s.R),o:['1','2','3','4']}),
+    ()=>{const u=uniq[rnd(uniq.length)],a=DQC[u.c][0];return {q:`وش كان لون مربع ${u.e}؟`,a,o:opt4(a,DQC.map(x=>x[0]))}},
+    ()=>{const miss=s.pool.slice(10)[rnd(s.pool.length-10)],ins=shf([...new Set(C.map(x=>x.e))]).slice(0,3);return {q:'أي واحد ما كان موجود؟',a:miss,o:shf([miss,...ins])}},
+    ()=>{const k=C[rnd(9)].c,cnt=C.filter(x=>x.c===k).length,a=String(cnt);return {q:`كم مربع كان لونه ${DQC[k][0]}؟`,a,o:shf([...new Set([a,String(Math.max(0,cnt-1)),String(cnt+1),String(cnt+2)])])}},
+    ()=>{const u=uniq[rnd(uniq.length)],i=C.indexOf(u),a=String(i+1);return {q:`${u.e} كان بأي مربع؟`,a,o:opt4(a,['1','2','3','4','5','6','7','8','9'])}}];
+  shf(T).slice(0,2).forEach(f=>out.push(f()));return shf(out)};
+const dqSec=()=>+(localStorage.getItem('dw-dqsec')||8);
+const dqNew=()=>{const s=dqScene();DQ={s,qs:dqQs(s),qi:0,ph:'set',tl:0,sh:0,iv:null}};
+const dqGrid=hide=>`<div class="dqg" data-emo>${DQ.s.cells.map((x,i)=>hide?`<div class="dqc hid">${i+1}</div>`:`<div class="dqc" style="background:${DQC[x.c][1]}"><i>${i+1}</i>${x.e}</div>`).join('')}</div>`;
+G2.push({k:'dq',n:'دقّق',d:'صورة فيها 9 مربعات تطلع لثواني وتختفي. وش باقي في ذاكرتكم؟',g:'👁️'});GIL.dq='eye';
+R.dq=()=>{if(!DQ)dqNew();const D=DQ;clearInterval(D.iv);let b='';
+  if(D.ph==='set'){const sec=dqSec();b=`<p class="who">ركزوا زين! الصورة بتطلع ${sec} ثواني وبعدين تختفي، وبعدها 3 أسئلة.</p>
+   <div class="tqm">${[5,8,12].map(n=>`<button class="btn ${n===sec?'go':'ghost'}" data-act="dqSec" data-n="${n}">${n} ثواني</button>`).join('')}</div>
+   <div class="row"><button class="btn go big" data-act="dqLook">اعرض الصورة 👁️</button></div>`}
+  else if(D.ph==='look')b=`<div class="dqt" id="dqclk">${D.tl}</div>${dqGrid(0)}`;
+  else if(D.ph==='q'){const Q=D.qs[D.qi];b=`<p class="mut" style="margin:0">سؤال ${D.qi+1} من 3 · كل فريق يتفق على جواب ويقوله</p><div class="mlq" data-emo>${esc(Q.q)}</div>
+   <div class="dqo" data-emo>${Q.o.map(o=>`<div class="${D.sh&&o===Q.a?'ok':''}">${esc(o)}</div>`).join('')}</div>
+   ${D.sh?`<p class="who">مين جابها صح؟ (+100)</p><div class="row"><button class="btn t0 big" data-act="dqW" data-w="0">${T(0)}</button><button class="btn t1 big" data-act="dqW" data-w="1">${T(1)}</button><button class="btn ghost" data-act="dqW" data-w="2">الاثنين</button><button class="btn ghost" data-act="dqW" data-w="-1">ولا أحد</button></div>`
+   :`<div class="row"><button class="btn go big" data-act="dqShow">اكشف الجواب</button></div>`}`}
+  else b=`<p class="who">هذي كانت الصورة:</p>${dqGrid(0)}<div class="row"><button class="btn go big" data-act="dqAgain">صورة جديدة</button></div>`;
+  app.innerHTML=hdr('دقّق')+bar('dq')+`<section class="qcard center">${b}</section>`;
+  if(D.ph==='look')D.iv=setInterval(()=>{if(DQ!==D||D.ph!=='look'){clearInterval(D.iv);return}D.tl--;const e=document.getElementById('dqclk');if(!e){clearInterval(D.iv);return}if(D.tl<=0){clearInterval(D.iv);D.ph='q';try{beep(500)}catch(x){}R.dq()}else{e.textContent=D.tl;if(D.tl<=3)try{beep(900)}catch(x){}}},1000)};
+A.dqSec=d=>{localStorage.setItem('dw-dqsec',d.n);R.dq()};
+A.dqLook=()=>{DQ.ph='look';DQ.tl=dqSec();R.dq()};
+A.dqShow=()=>{DQ.sh=1;R.dq()};
+A.dqW=d=>{const w=+d.w,s=sc('dq');if(w===0||w===1)s[w]+=100;if(w===2){s[0]+=100;s[1]+=100}try{beep(w>=0?880:250)}catch(e){}DQ.sh=0;DQ.qi++;if(DQ.qi>=3)DQ.ph='end';R.dq()};
+A.dqAgain=()=>{dqNew();DQ.ph='look';DQ.tl=dqSec();R.dq()};
+HOW.dq=[["👁️","الفكرة","تطلع صورة فيها 9 مربعات ملونة لثواني (5 أو 8 أو 12) وبعدين تختفي."],["❓","الأسئلة","3 أسئلة عن الصورة: وش كان بالمربع رقم كذا؟ كم مرة طلع؟ وش كان لونه؟"],["🏆","النقاط","كل فريق يتفق على جواب ويقوله. اللي يجيبها صح ياخذ 100."]];
+
+/* ---------- طابق ---------- */
+const TQQ=['أشهر مطعم برجر','أول شي تسويه إذا صحيت من النوم','أكلة الجمعة','أشهر لاعب سعودي','وش ينحط مع القهوة العربية؟','لون سيارة','تطبيق تفتحه كل يوم','مدينة تسافر لها بالصيف','شي لازم يكون بالسيارة','حلا العيد','اسم تسميه قطوتك','أشهر نادي سعودي','أكلة رمضان الأولى بعد التمر','شي تنساه إذا سافرت','وش تطلب من الكوفي؟','أكثر كلمة يقولها الأب','أشهر مسلسل خليجي','شي تشتريه من البقالة دايم','لعبة بلايستيشن','وش تسوي إذا انقطعت الكهرباء؟','عطر رجالي مشهور','أكلة تطبخها الأم يوم الجمعة','أشهر ماركة جوالات','حيوان يخوّف','شي تلقاه بأي ديوانية','وش تاكل بالبر (الكشتة)؟','أشهر برنامج رمضاني','مكان تطلع له يوم الخميس','دولة تبي تزورها','شي يعصّبك بالزحمة','عذر تقوله إذا تأخرت','وش يشتري الواحد أول ما يتوظف؟','أشهر شاعر','فاكهة الصيف','وش أول شي تشوفه بالجوال؟','لعبة طفولة','كلمة تقولها إذا انصدمت','أكلة سريعة الساعة 2 بالليل','نوع سيارة يحبها الشباب','شي تحطه بالكبسة','لون الثوب بالشتاء','وش تسوي بالويكند؟','أشهر قناة يوتيوب خليجية','شي يخليك تضحك','رياضة غير الكورة','أكثر شي تصرف عليه فلوس','شي تسويه وأنت تنتظر','مكان بالبيت تحب تقعد فيه','وش تهدي أحد بزواجه؟','أكلة هندية','شخصية كرتون','شي تسويه قبل لا تنام','بهار ما يغيب عن المطبخ','نوع شاي','أشهر مول','مدينة سعودية غير الرياض وجدة','وش تقول إذا أحد عطس؟','أكلة تطلبها من المطعم دايم','مهنة يحلم فيها الطفل','شي ينسرق بالشغل (قلم، شاحن…)'];
+G2.push({k:'tq',n:'طابق',d:'سؤال واحد، والفريق كله يقول جوابه بنفس اللحظة بدون ما يتفقون. طابقتوا؟ لكم النقاط',g:'🤝'});GIL.tq='talk';
+R.tq=()=>{if(!TQ)TQ={t:0,i:gNext('tq',TQQ),ph:'q',cd:0,m:0,iv:null};const S=TQ;clearInterval(S.iv);
+  const rule=S.m?'لازم كل واحد يقول جواب مختلف عن الباقين':'لازم الكل يقول نفس الجواب';let b='';
+  if(S.ph==='q')b=`<p class="who" style="margin:0">${rule}. عدّوا مع الشاشة وقولوها مع بعض!</p><div class="row"><button class="btn go big" data-act="tqGo">يلا! 3، 2، 1</button><button class="btn ghost" data-act="tqN">سؤال ثاني</button></div>`;
+  else if(S.ph==='cd')b=`<div class="dqt" id="tqclk">${S.cd}</div>`;
+  else b=`<div class="dqt">قولوها! 🗣️</div><p class="who">${S.m?'كم واحد كرر؟':'كم واحد طابق؟'}</p><div class="row">${S.m?`<button class="btn ok big" data-act="tqR" data-v="300">كلهم مختلفين +300</button><button class="btn ghost big" data-act="tqR" data-v="100">تكرر جواب واحد +100</button><button class="btn no big" data-act="tqR" data-v="0">تكرر كثير</button>`:`<button class="btn ok big" data-act="tqR" data-v="300">كلهم نفس الجواب +300</button><button class="btn ghost big" data-act="tqR" data-v="100">أغلبهم +100</button><button class="btn no big" data-act="tqR" data-v="0">ولا شي</button>`}</div>`;
+  app.innerHTML=hdr('طابق')+bar('tq')+`<section class="qcard center"><div class="tqm"><button class="btn ${S.m?'ghost':'go'}" data-act="tqM" data-m="0">🤝 طابق</button><button class="btn ${S.m?'go':'ghost'}" data-act="tqM" data-m="1">🙃 اختلف</button></div>
+   <p class="mut" style="margin:0">الدور على <b class="c${S.t}">${T(S.t)}</b></p><div class="mlq">${esc(TQQ[S.i])}</div>${b}</section>`;
+  if(S.ph==='cd')S.iv=setInterval(()=>{if(TQ!==S||S.ph!=='cd'){clearInterval(S.iv);return}S.cd--;const e=document.getElementById('tqclk');if(!e){clearInterval(S.iv);return}if(S.cd<=0){clearInterval(S.iv);S.ph='say';try{beep(1200)}catch(x){}R.tq()}else{e.textContent=S.cd;try{beep(700)}catch(x){}}},800)};
+A.tqM=d=>{TQ.m=+d.m;R.tq()};
+A.tqGo=()=>{TQ.ph='cd';TQ.cd=3;try{beep(700)}catch(e){}R.tq()};
+A.tqN=()=>{TQ.i=gNext('tq',TQQ);TQ.ph='q';R.tq()};
+A.tqR=d=>{const v=+d.v;sc('tq')[TQ.t]+=v;try{beep(v?880:250)}catch(e){}TQ.t=1-TQ.t;TQ.i=gNext('tq',TQQ);TQ.ph='q';R.tq()};
+HOW.tq=[["🤝","طابق","يطلع سؤال مثل «أشهر مطعم برجر». الفريق اللي عليه الدور يعد مع الشاشة 3، 2، 1، وكل واحد يقول جوابه بنفس اللحظة بدون ما يتفقون."],["🙃","اختلف","العكس: كل واحد لازم يقول جواب ما قاله أحد من فريقه."],["🏆","النقاط","كلهم طابقوا (أو كلهم اختلفوا) 300، الأغلب 100. والدور ينتقل."]];
+
+/* ---------- مسيرة لاعب ---------- */
+const MCQ=[['كريستيانو رونالدو',['سبورتنغ لشبونة','مانشستر يونايتد','ريال مدريد','يوفنتوس','مانشستر يونايتد','النصر']],
+['ليونيل ميسي',['برشلونة','باريس سان جيرمان','إنتر ميامي']],
+['نيمار',['سانتوس','برشلونة','باريس سان جيرمان','الهلال','سانتوس']],
+['كريم بنزيما',['ليون','ريال مدريد','الاتحاد']],
+['زلاتان إبراهيموفيتش',['مالمو','أياكس','يوفنتوس','إنتر','برشلونة','ميلان','باريس سان جيرمان','مانشستر يونايتد','لوس أنجلوس غالاكسي','ميلان']],
+['ديفيد بيكهام',['مانشستر يونايتد','ريال مدريد','لوس أنجلوس غالاكسي','ميلان (إعارة)','باريس سان جيرمان']],
+['ساديو ماني',['ميتز','سالزبورغ','ساوثهامبتون','ليفربول','بايرن ميونخ','النصر']],
+['رياض محرز',['لوهافر','ليستر سيتي','مانشستر سيتي','الأهلي']],
+['نغولو كانتي',['بولون','كان','ليستر سيتي','تشيلسي','الاتحاد']],
+['محمد صلاح',['المقاولون العرب','بازل','تشيلسي','فيورنتينا (إعارة)','روما','ليفربول']],
+['لويس سواريز',['ناسيونال','غرونينغن','أياكس','ليفربول','برشلونة','أتلتيكو مدريد','ناسيونال','غريميو','إنتر ميامي']],
+['أنخيل دي ماريا',['روزاريو سنترال','بنفيكا','ريال مدريد','مانشستر يونايتد','باريس سان جيرمان','يوفنتوس','بنفيكا']],
+['سيرجيو أغويرو',['إندبندينتي','أتلتيكو مدريد','مانشستر سيتي','برشلونة']],
+['فرناندو توريس',['أتلتيكو مدريد','ليفربول','تشيلسي','ميلان','أتلتيكو مدريد','ساغان توسو']],
+['تييري هنري',['موناكو','يوفنتوس','آرسنال','برشلونة','نيويورك ريد بولز']],
+['رونالدينيو',['غريميو','باريس سان جيرمان','برشلونة','ميلان','فلامنغو','أتلتيكو مينيرو']],
+['كاكا',['ساو باولو','ميلان','ريال مدريد','ميلان','أورلاندو سيتي']],
+['ويسلي سنايدر',['أياكس','ريال مدريد','إنتر','غلطة سراي','نيس','الغرافة']],
+['أندريا بيرلو',['بريشيا','إنتر','ميلان','يوفنتوس','نيويورك سيتي']],
+['ياسين بونو',['أتلتيكو مدريد','جيرونا','إشبيلية','الهلال']],
+['روبرت ليفاندوفسكي',['زنيتش بروشكوف','ليخ بوزنان','بوروسيا دورتموند','بايرن ميونخ','برشلونة']],
+['إيدين هازارد',['ليل','تشيلسي','ريال مدريد']],
+['لوكا مودريتش',['دينامو زغرب','توتنهام','ريال مدريد','ميلان']],
+['أنطوان غريزمان',['ريال سوسيداد','أتلتيكو مدريد','برشلونة','أتلتيكو مدريد']],
+['كيليان مبابي',['موناكو','باريس سان جيرمان','ريال مدريد']],
+['إرلينغ هالاند',['براين','مولده','سالزبورغ','بوروسيا دورتموند','مانشستر سيتي']],
+['كيفن دي بروين',['غينك','تشيلسي','فولفسبورغ','مانشستر سيتي','نابولي']],
+['ماريو بالوتيلي',['لوميزاني','إنتر','مانشستر سيتي','ميلان','ليفربول','ميلان','نيس','مارسيليا']],
+['دييغو مارادونا',['أرجنتينوس جونيورز','بوكا جونيورز','برشلونة','نابولي','إشبيلية','نيولز أولد بويز','بوكا جونيورز']],
+['رونالدو (البرازيلي)',['كروزيرو','آيندهوفن','برشلونة','إنتر','ريال مدريد','ميلان','كورينثيانز']],
+['صامويل إيتو',['ريال مدريد','مايوركا','برشلونة','إنتر','أنجي','تشيلسي','إيفرتون']],
+['جود بيلينغهام',['برمنغهام سيتي','بوروسيا دورتموند','ريال مدريد']],
+['مسعود أوزيل',['شالكه','فيردر بريمن','ريال مدريد','آرسنال','فنربخشة','إسطنبول باشاك شهير']],
+['خاميس رودريغيز',['إنفيغادو','بانفيلد','بورتو','موناكو','ريال مدريد','بايرن ميونخ (إعارة)','إيفرتون','الريان']],
+['فرانك ريبيري',['بريست','ميتز','غلطة سراي','مارسيليا','بايرن ميونخ','فيورنتينا','ساليرنيتانا']],
+['أريين روبن',['غرونينغن','آيندهوفن','تشيلسي','ريال مدريد','بايرن ميونخ','غرونينغن']]];
+G2.push({k:'mc',n:'مسيرة لاعب',d:'أندية اللاعب تطلع بالترتيب، نادي ورا نادي. اعرفوه بدري تاخذون نقاط أكثر',g:'⚽'});GIL.mc='zoom';
+R.mc=()=>{if(!MC)MC={i:gNext('mc',MCQ),n:1,sh:0,res:''};const S=MC,q=MCQ[S.i],pts=Math.max(100,600-100*S.n),all=S.sh||S.n>=q[1].length;
+  app.innerHTML=hdr('مسيرة لاعب')+bar('mc')+`<section class="qcard center"><p class="mut" style="margin:0">مين اللاعب؟ أنديته الأساسية بالترتيب (بدون أغلب الإعارات، لين صيف 2025)</p>
+  <div class="mcl">${q[1].map((c,j)=>(j?'<span class="ar">←</span>':'')+(j<S.n||S.sh?`<span class="cl">${esc(c)}</span>`:'<span class="cl q">؟</span>')).join('')}</div>
+  ${S.sh?`<div class="mcn">${esc(q[0])}</div>${S.res?`<p class="who">${S.res}</p>`:''}<div class="row"><button class="btn go big" data-act="mcN">اللاعب الجاي</button></div>`
+  :`<p class="who">الصح الحين بـ <b>${pts}</b></p><div class="row"><button class="btn t0 big" data-act="mcW" data-w="0">✓ ${T(0)}</button><button class="btn t1 big" data-act="mcW" data-w="1">✓ ${T(1)}</button></div>
+   <div class="row">${all?'':'<button class="btn ghost" data-act="mcMore">النادي الجاي (−100)</button>'}<button class="btn ghost" data-act="mcShow">اكشف اللاعب</button></div>`}</section>`};
+A.mcMore=()=>{MC.n++;R.mc()};
+A.mcShow=()=>{MC.sh=1;MC.res='محد عرفه';R.mc()};
+A.mcW=d=>{const w=+d.w,p=Math.max(100,600-100*MC.n);sc('mc')[w]+=p;try{beep(880)}catch(e){}MC.sh=1;MC.res=`+${p} لـ ${T(w)}`;R.mc()};
+A.mcN=()=>{MC=null;R.mc()};
+HOW.mc=[["⚽","الفكرة","تطلع أندية لاعب بالترتيب من أول نادي لعب فيه."],["🔎","اللعب","أول نادي يطلع، والفرق تخمّن بصوت عالي. ما عرفتوه؟ اكشفوا النادي اللي بعده."],["🏆","النقاط","من أول نادي 500، وكل نادي زيادة ينقص 100 (أقل شي 100)."]];
+}catch(e){console.warn('g12',e)}
+
 
 R.zb=()=>{if(!ZB)ZB={f:'all',L:zbList('all'),i:0,lock:-1,tr:[],sh:0,pl:0};const q=ZB.L[ZB.i],ty=ZBT[q[0]],V=q[0]==='v';
   const chips=[['all','الكل'],['v','🔊 اللهجة بالصوت'],['p','🏘️ السكك والمحلات'],['s','🧺 أشياء زبيرية']].map(([k,n])=>`<button class="chip${ZB.f===k?' on':''}" data-act="zbF" data-f="${k}">${n}</button>`).join('');
@@ -7297,7 +7421,7 @@ setTimeout(()=>{try{/* أغاني 12-31 */const Q={"أغاني عربية": [["�
 setTimeout(()=>{try{/* fares 12-31 «دبر نفسك»: سين جيم «بالجرس» (اختياري جنب «بالدور»). القوانين من عندنا: أسرع فريق يضغط ياخذ السؤال، 10 ثواني، غلط = الفرصة للثاني، الصح يختار السؤال الجاي */
 const st=document.createElement('style');st.id='sjbzcss';st.textContent=`
 .sjmode2{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:14px auto 4px;padding:10px 14px;background:#fffaf0;border:3px solid #1d1412;border-radius:16px;box-shadow:5px 5px 0 #1d1412;max-width:760px}
-.sjmode2 b{font-size:18px}.sjmode2 small{flex-basis:100%;text-align:center;color:#6b5d50;font-size:14px}
+.sjmode2 .bzset{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;font-weight:800;font-size:15px}.sjmode2 .bzset .mb{font-size:14px;padding:5px 10px}.sjmode2 .bzset span{margin-inline-start:8px}.sjmode2 b{font-size:18px}.sjmode2 small{flex-basis:100%;text-align:center;color:#6b5d50;font-size:14px}
 .sjmode2 .mb{font:800 17px inherit;font-family:inherit;padding:8px 16px;border-radius:12px;border:3px solid #1d1412;background:#f3ead8;color:#1d1412;cursor:pointer}
 .sjmode2 .mb.on{background:#8c1c1f;color:#fff}
 .sjbzs{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;font-weight:800;margin:4px 0}
@@ -7319,7 +7443,7 @@ const st=document.createElement('style');st.id='sjbzcss';st.textContent=`
 #sjbzov h3{margin:0;color:#8c1c1f;font-size:26px}#sjbzov p{margin:0;font-weight:700}
 #sjbzov button{font-family:inherit;font-weight:800;font-size:18px;border:3px solid #1d1412;border-radius:12px;background:#8c1c1f;color:#fff;padding:8px 20px;cursor:pointer}
 `;document.head.appendChild(st);
-const BZ={c:null,on:0,room:'',P:{},dl:null,cd:0,iv:null};
+const BZ={c:null,on:0,room:'',P:{},dl:null,cd:0,iv:null,at:+(localStorage.getItem('dw-sjbzat')||10),pen:+(localStorage.getItem('dw-sjbzpen')||0)};
 try{BZ.room=localStorage.getItem('dw-sjbroom')||''}catch(e){}
 if(!/^[a-z0-9]{10}$/.test(BZ.room)){BZ.room=Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');try{localStorage.setItem('dw-sjbroom',BZ.room)}catch(e){}}
 const TP='dwsb/'+BZ.room+'/';
@@ -7338,7 +7462,7 @@ const con=()=>{if(BZ.c||BZ.on)return;BZ.on=1;const go=()=>{try{const c=mqttMulti
 setInterval(()=>{if(SJ&&SJ.bz&&BZ.c){pub();strip()}},6000);
 /* الضغط */
 const press=(t,n,q)=>{if(!live())return;const b=SJ.bzs;if(q&&q!==b.q)return;
-  if(b.st==='open'&&!b.x.includes(t)){b.st='lock';b.w=t;b.n=n||'';b.lt=Date.now();b.dt=0;BZ.cd=10;SJ.pz=1;const p=$('#sjpz');if(p)p.textContent='▶';
+  if(b.st==='open'&&!b.x.includes(t)){b.st='lock';b.w=t;b.n=n||'';b.lt=Date.now();b.dt=0;BZ.cd=BZ.at||10;SJ.pz=1;const p=$('#sjpz');if(p)p.textContent='▶';
     try{beep(t?520:780);setTimeout(()=>beep(t?620:880),120)}catch(e){}
     clearInterval(BZ.iv);BZ.iv=setInterval(()=>{if(!live()||SJ.bzs.st!=='lock'){clearInterval(BZ.iv);return}BZ.cd--;if(BZ.cd<=0){clearInterval(BZ.iv);BZ.cd=0;try{beep(330)}catch(e){}}bar()},1000);
     pub();bar()}
@@ -7355,7 +7479,8 @@ const bar=()=>{if(!live())return;const e=$('.sjbzbar');if(e)e.outerHTML=barH()};
 const stripH=()=>`<div class="sjbzs">🔔 جرس الجوالات: <span class="c0">${T(0)} ${cnt(0)}</span> · <span class="c1">${T(1)} ${cnt(1)}</span><button data-act="sjBzQR">📱 باركود الجرس</button></div>`;
 const strip=()=>{const e=$('.sjbzs');if(e)e.outerHTML=stripH();const o=$('#sjbzov .cnt');if(o)o.innerHTML=cntH();if(live()){const p=$('.sjbzbar .bzp');if(p)bar()}};
 const cntH=()=>`<span class="c0">${T(0)}: ${cnt(0)} جوال</span> · <span class="c1">${T(1)}: ${cnt(1)} جوال</span>`;
-const modeH=()=>`<div class="sjmode2"><b>طريقة اللعب:</b><button class="mb ${SJ.bz?'':'on'}" data-act="sjMode" data-m="0">بالدور</button><button class="mb ${SJ.bz?'on':''}" data-act="sjMode" data-m="1">🔔 بالجرس</button>${SJ.bz?'<button class="mb" data-act="sjBzQR">📱 باركود الجرس</button>':''}<small>${SJ.bz?'كل سؤال: أسرع فريق يضغط الجرس (من جواله أو من الزر بالشاشة) ياخذه. غلط؟ الفرصة للفريق الثاني. اللي يجاوب صح يختار السؤال الجاي.':'الطريقة العادية: كل فريق يجاوب بدوره.'}</small></div>`;
+const setH=()=>`<div class="bzset"><span>وقت الجواب بعد الجرس:</span>${[5,7,10,15].map(n=>`<button class="mb ${BZ.at===n?'on':''}" data-act="sjBzSet" data-a="${n}">${n} ث</button>`).join('')}<span>الغلط:</span><button class="mb ${BZ.pen?'':'on'}" data-act="sjBzSet" data-p="0">ما يخصم</button><button class="mb ${BZ.pen?'on':''}" data-act="sjBzSet" data-p="1">يخصم نص النقاط</button></div>`;
+const modeH=()=>`<div class="sjmode2"><b>طريقة اللعب:</b><button class="mb ${SJ.bz?'':'on'}" data-act="sjMode" data-m="0">بالدور</button><button class="mb ${SJ.bz?'on':''}" data-act="sjMode" data-m="1">🔔 بالجرس</button>${SJ.bz?'<button class="mb" data-act="sjBzQR">📱 باركود الجرس</button>'+setH():''}<small>${SJ.bz?'كل سؤال: أسرع فريق يضغط الجرس (من جواله أو من الزر بالشاشة) ياخذه. غلط؟ الفرصة للفريق الثاني. اللي يجاوب صح يختار السؤال الجاي.':'الطريقة العادية: كل فريق يجاوب بدوره.'}</small></div>`;
 const post=()=>{if(!SJ)return;
   if(SJ.ph==='pick'){const g=$('#app .sjgo');if(g&&!$('#app .sjmode2'))g.insertAdjacentHTML('beforebegin',modeH())}
   if(!SJ.bz){pub();return}
@@ -7369,9 +7494,10 @@ const bzReveal=()=>{const b=SJ.bzs,a=$('#ans'),c=$('#ctl');if(a)a.hidden=false;S
   if(c)c.innerHTML=b.w>=0?`<button class="btn t${b.w} big" data-act="sjW" data-w="${b.w}">✓ +${v} لـ ${T(b.w)} · التالي</button>`:`<button class="btn ghost big" data-act="sjW" data-w="-1">ولا أحد · التالي</button>`};
 const r0=R.sj;R.sj=(...a)=>{const v=r0(...a);try{post()}catch(e){console.warn('sjbz',e)}return v};
 A.sjMode=d=>{SJ.bz=+d.m?1:0;R.sj()};
+A.sjBzSet=d=>{if(d.a){BZ.at=+d.a;localStorage.setItem('dw-sjbzat',d.a)}if(d.p!=null){BZ.pen=+d.p;localStorage.setItem('dw-sjbzpen',d.p)}R.sj()};
 A.sjBz=d=>press(+d.t,'',0);
 A.sjBzOk=()=>{if(!live()||SJ.bzs.st!=='lock')return;clearInterval(BZ.iv);SJ.bzs.st='done';try{beep(880)}catch(e){}bar();bzReveal();pub()};
-A.sjBzNo=()=>{if(!live()||SJ.bzs.st!=='lock')return;clearInterval(BZ.iv);const b=SJ.bzs;b.x.push(b.w);try{beep(220)}catch(e){}
+A.sjBzNo=()=>{if(!live()||SJ.bzs.st!=='lock')return;clearInterval(BZ.iv);const b=SJ.bzs;b.x.push(b.w);try{beep(220)}catch(e){}if(BZ.pen){sc('sj')[b.w]-=Math.round(VAL[SJ.q.k]/2);const e=$('.sjteams');if(e)e.outerHTML=sjTeams()}
   if(b.x.length>=2){b.st='done';b.w=-1;bar();bzReveal()}else{b.st='open';b.w=-1;b.n='';SJ.pz=0;const p=$('#sjpz');if(p)p.textContent='❚❚';bar()}pub()};
 A.sjBzQR=()=>{let o=$('#sjbzov');if(o){o.remove();return}con();const u=url();let q='';try{qrcode.stringToBytes=s=>Array.from(new TextEncoder().encode(s));const z=qrcode(0,'L');z.addData(u,'Byte');z.make();q=z.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){q=esc(u)}
   document.body.insertAdjacentHTML('beforeend',`<div id="sjbzov" data-act="sjBzQR"><div><h3>🔔 جرس سين جيم</h3><p>كل لاعب يصوّر الباركود بجواله ويختار فريقه</p><div class="qr">${q}</div><p class="cnt">${cntH()}</p><button data-act="sjBzQR">تم ✓</button></div></div>`)};
@@ -7380,6 +7506,18 @@ const w0=A.sjW;A.sjW=d=>{const bz=SJ&&SJ.bz,w=+d.w;clearInterval(BZ.iv);if(SJ)SJ
 const b0=A.sjBack;A.sjBack=d=>{clearInterval(BZ.iv);return b0(d)};
 window.__sjbz={press,url,BZ,s:()=>SJ&&SJ.bzs,sj:()=>SJ,sc:()=>sc('sj').slice(),val:()=>VAL[SJ.q.k]};
 }catch(e){console.warn('sjbz',e)}},118);
+setTimeout(()=>{try{/* fares 12-31: «🔄 غيّر السؤال لأنه مكرر» في سين جيم (فكرة من الاستراحة) */
+document.head.insertAdjacentHTML('beforeend','<style id="sjswcss">.sjbar .swp{cursor:pointer;font:inherit;font-weight:800;border:2px solid currentColor;background:transparent;color:inherit}.sjbar .swp:hover{background:#e0a52633}</style>');
+const post=()=>{if(!SJ||SJ.ph!=='q'||SJ.done||!SJ.q)return;const b=document.querySelector('#app .sjq .sjbar');if(b&&!b.querySelector('.swp'))b.insertAdjacentHTML('beforeend','<button class="pill2 swp" data-act="sjSwap" title="السؤال مر عليكم قبل؟ يطلع سؤال ثاني بنفس الفئة والمستوى">🔄 مكرر؟ غيّره</button>')};
+const r0=R.sj;R.sj=(...a)=>{const v=r0(...a);try{post()}catch(e){console.warn('sjsw',e)}return v};
+A.sjSwap=(d,el)=>{if(!SJ||!SJ.q)return;const {c,k}=SJ.q,C=CATS[c],cur=C.q[k];if(!C.pool)return;const z0=C.pool.find(z=>z[0]===cur[0]),lv=z0?z0[2]:VAL[k];
+  const have=new Set(C.q.map(x=>x[0]));let cand=C.pool.filter(z=>!have.has(z[0])&&z[2]===lv);if(!cand.length)cand=C.pool.filter(z=>!have.has(z[0])&&z[2]>=400);if(!cand.length)cand=C.pool.filter(z=>!have.has(z[0]));
+  if(!cand.length){if(el)el.textContent='ما فيه سؤال ثاني بهالفئة';return}
+  cand=typeof freshOrder==='function'?freshOrder(shuf0(cand)):cand.sort(()=>Math.random()-.5);const z=cand[0];
+  C.q[k]=[z[0],z[1],z[3]];try{markSeen(cur[0]);markSeen(z[0])}catch(e){}
+  try{stopT()}catch(e){}SJ.tpo=[];SJ.act=[0,0,0,0,0,0,0,0];SJ.tl=0;SJ.done=0;SJ.pz=0;SJ.bzs=null;try{beep(600)}catch(e){}R.sj()};
+window.__sjsw=1;
+}catch(e){console.warn('sjsw',e)}},119);
 
 
 
@@ -7603,7 +7741,7 @@ html body #esGames.esg:not(#esTop){grid-template-columns:repeat(6,1fr)!important
 </style>
 <script id="home2js">
 (()=>{
-const GRP={q:['em','sg','an','du','hn','hd','zb','sk','ml','hl2','nr','os','rnd'],f:['tb','ch','td','fa','bm','rb','wh','jg','rnd'],t:['sf','cn','dk','mz','wv','cw','zq','rnd']};
+const GRP={q:['em','sg','an','du','hn','hd','zb','sk','ml','hl2','nr','os','mc','rnd'],f:['tb','ch','td','fa','bm','rb','wh','jg','tq','rnd'],t:['sf','cn','dk','mz','wv','cw','zq','dq','rnd']};
 const NM=[['all','كل ألعاب الشاشة'],['q','سؤال وجواب'],['f','ضحك وتمثيل'],['t','تفكير وحيلة']];
 let cur='all';try{cur=localStorage.getItem('dw-hmf')||'all'}catch(e){}
 const apply=()=>{document.querySelectorAll('#esGames .esc').forEach(e=>e.classList.toggle('hmx',cur!=='all'&&!(GRP[cur]||[]).includes(e.dataset.k)));document.querySelectorAll('.mkchips button').forEach(b=>b.classList.toggle('on',b.dataset.f===cur))};
