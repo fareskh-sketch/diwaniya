@@ -7518,6 +7518,30 @@ A.sjSwap=(d,el)=>{if(!SJ||!SJ.q)return;const {c,k}=SJ.q,C=CATS[c],cur=C.q[k];if(
   try{stopT()}catch(e){}SJ.tpo=[];SJ.act=[0,0,0,0,0,0,0,0];SJ.tl=0;SJ.done=0;SJ.pz=0;SJ.bzs=null;try{beep(600)}catch(e){}R.sj()};
 window.__sjsw=1;
 }catch(e){console.warn('sjsw',e)}},119);
+setTimeout(()=>{try{/* fares 12-31 «الي تشوفه»: نقاط السهرة (فكرة «الجَمعة» من الاستراحة): نقاط كل الألعاب تنحفظ وتتجمع لآخر الليل */
+document.head.insertAdjacentHTML('beforeend',`<style id="nightcss">#night{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px auto;max-width:1180px;padding:8px 14px;border:2px solid #ffc93c66;border-radius:12px;background:#ffffff0d}
+#night>b{font:900 18px Lalezar,Cairo,sans-serif;color:#ffc93c}#night .nt{font-weight:900;font-size:17px;padding:3px 12px;border-radius:8px;color:#fff}#night .nt.c0{background:#c8102e}#night .nt.c1{background:#1f4e9e}
+#night .nl{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:13px}#night .nl span{padding:2px 8px;border-radius:6px;background:#ffffff14}
+#night button{font:inherit;font-size:13px;font-weight:800;padding:3px 10px;border-radius:8px;border:1px solid #ffffff55;background:transparent;color:inherit;cursor:pointer}</style>`);
+const K='dw-night',NM=k=>{const g=[...G,...G2].find(x=>x.k===k);return g?g.n:k};
+let N=null;try{N=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+const KS=()=>[...new Set([...G,...G2].map(x=>x.k))].filter(k=>k!=='tt'&&k!=='pty');
+if(!(N&&N.g&&Date.now()-N.t<14*3600e3)){N=null;try{localStorage.removeItem(K)}catch(e){}}else{N.h=N.h||[];N.h.push(...Object.entries(N.g));N.g={}}
+const html=()=>{if(!N)return '';const E=[...(N.h||[]),...Object.entries(N.g||{})];if(!E.length)return '';const w=[0,0];
+  const ch=E.map(([k,v])=>{const x=v[0]===v[1]?-1:v[0]>v[1]?0:1;if(x>=0)w[x]++;return `<span>${esc(NM(k))}: ${x<0?'تعادل':esc(T(x))}</span>`}).join('');
+  return `<div id="night"><b>نقاط السهرة</b><span class="nt c0">${esc(T(0))} ${w[0]}</span><span class="nt c1">${esc(T(1))} ${w[1]}</span><button data-act="nightNew">سهرة جديدة</button><div class="nl">${ch}</div></div>`};
+const draw=()=>{const old=document.getElementById('night'),h=html();if(old){if(h)old.outerHTML=h;else old.remove();return}if(!h)return;const t=document.querySelector('#home .teams');if(t)t.insertAdjacentHTML('afterend',h)};
+let J='';const miss={};const snap=()=>{const g={};for(const k of KS()){const v=sc(k);if(v&&(v[0]||v[1])){g[k]=[v[0],v[1]];delete miss[k]}}
+  if(N)for(const k in N.g)if(!g[k]){if(!miss[k])miss[k]=Date.now();if(Date.now()-miss[k]<4000)g[k]=N.g[k];else{N.h=N.h||[];N.h.push([k,N.g[k]]);delete miss[k]}}
+  const j=JSON.stringify([g,N&&N.h&&N.h.length]);if(j===J)return;J=j;if(!N)N={t:Date.now(),g:{},h:[]};N.g=g;
+  if(!N.h.length&&!Object.keys(g).length){N=null;try{localStorage.removeItem(K)}catch(e){}}else try{localStorage.setItem(K,JSON.stringify(N))}catch(e){}draw()};
+A.nightNew=(d,el)=>{if(el&&!el.dataset.sure){el.dataset.sure=1;el.textContent='متأكد؟ تنمسح كل النقاط';setTimeout(()=>{if(el.isConnected){delete el.dataset.sure;el.textContent='سهرة جديدة'}},4000);return}
+  for(const k of KS()){const v=sc(k);v[0]=0;v[1]=0}N=null;J='';try{localStorage.removeItem(K)}catch(e){}draw()};
+setInterval(snap,2000);document.addEventListener('click',()=>setTimeout(snap,60),true);
+const op0=A.open;A.open=d=>{try{const k=d&&d.k;if(N&&k&&k!=='sj'&&N.g[k]){N.h=N.h||[];N.h.push([k,N.g[k]]);delete N.g[k];delete miss[k];J='';localStorage.setItem(K,JSON.stringify(N))}}catch(e){}return op0(d)};
+const h0=A.home;A.home=(...a)=>{const v=h0(...a);try{snap();draw()}catch(e){}return v};
+window.__night={snap,get:()=>N,sc:k=>sc(k)};draw();
+}catch(e){console.warn('night',e)}},120);
 
 
 
