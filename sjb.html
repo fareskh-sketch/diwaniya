@@ -1,0 +1,81 @@
+<!doctype html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>جرس سين جيم · ديوانية</title>
+<script src="mqtt.min.js?v=5170"></script><script>window.mqtt||document.write('<script src="https://cdn.jsdelivr.net/npm/mqtt@5.17.0/dist/mqtt.min.js"><\/script>')</script>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:#f3ead8;color:#1d1412;font-family:Tajawal,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:10px;background:repeating-linear-gradient(135deg,#8c1c1f 0 7px,#1d1412 7px 14px)}
+#app{width:100%;max-width:480px;padding:22px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:14px;min-height:100%}
+h1{font-family:Lalezar,sans-serif;font-weight:400;color:#8c1c1f;margin:0;font-size:28px}
+.cn{font-size:14px;padding:4px 12px;border-radius:99px;background:#d8ccb4;font-weight:800}.cn.on{background:#2e9e4f;color:#fff}
+.tm{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.tm button{font:800 22px Tajawal,system-ui,sans-serif;color:#fff;border:3px solid #1d1412;border-radius:18px;padding:22px 8px;box-shadow:5px 5px 0 #1d1412}
+.t0{background:#c8102e}.t1{background:#1f4e9e}
+input{width:100%;font:700 18px Tajawal,system-ui,sans-serif;padding:12px;border-radius:14px;border:3px solid #1d1412;background:#fffaf0;text-align:center}
+.pill{color:#fff;border-radius:99px;padding:5px 18px;font-weight:800;font-size:18px;border:2px solid #1d1412}
+#bz{width:min(78vw,300px);height:min(78vw,300px);border-radius:50%;border:7px solid #1d1412;box-shadow:0 14px 0 #1d1412;color:#fff;font:900 42px Tajawal,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:transform .05s}
+#bz small{font-size:17px;font-weight:700;opacity:.95}
+#bz.t0{background:radial-gradient(circle at 40% 35%,#ff6a6a,#c8102e 60%,#7d0a1c)}#bz.t1{background:radial-gradient(circle at 40% 35%,#6a9bff,#1f4e9e 60%,#0d2a5e)}
+#bz:active{transform:translateY(8px);box-shadow:0 6px 0 #1d1412}
+#bz[disabled]{filter:grayscale(.85);opacity:.55}
+#bz.me{filter:none;opacity:1;animation:p .6s infinite alternate}@keyframes p{to{box-shadow:0 14px 0 #1d1412,0 0 0 12px #e0a526}}
+.msg{font-size:20px;font-weight:800;text-align:center;min-height:56px}
+.mut{color:#6b5d50;font-size:14px;text-align:center}
+.lnk{background:none;border:0;color:#8c1c1f;font:700 15px Tajawal,system-ui,sans-serif;text-decoration:underline}
+</style></head><body><div id="app"><h1>جرس سين جيم</h1><span class="cn" id="cn">يتصل…</span><div id="v"></div></div>
+<script>
+/* اتصال بكذا سيرفر MQTT بنفس الوقت: إذا طاح واحد يكمل الباقي (2026-12-27) */
+window.mqttMulti=function(urls,opt){var H={},subs=[],ret={},seen={},cs=[],first=0;
+var M={connected:false,on:function(e,f){(H[e]=H[e]||[]).push(f);return M},emit:function(e,a,b){(H[e]||[]).forEach(function(f){try{f(a,b)}catch(x){console.warn(x)}})},
+subscribe:function(t){var a=Array.isArray(t)?t:[t];a.forEach(function(x){if(subs.indexOf(x)<0)subs.push(x)});cs.forEach(function(c){if(c.connected)c.subscribe(a)});return M},
+publish:function(t,m,o,cb){m=typeof m==='string'?m:String(m);var w=m===''?'':'\u0001'+Math.random().toString(36).slice(2,10)+'\u0001'+m;if(o&&o.retain)ret[t]=w;cs.forEach(function(c){if(c.connected)try{c.publish(t,w,o||{})}catch(e){}});if(cb)try{cb()}catch(e){}return M},
+end:function(){cs.forEach(function(c){try{c.end(true)}catch(e){}})}};
+function upd(){var on=cs.some(function(c){return c.connected});if(on!==M.connected){M.connected=on;if(!on){M.emit('offline');M.emit('close')}}}
+urls.forEach(function(u){var c;try{c=mqtt.connect(u,Object.assign({connectTimeout:8000,reconnectPeriod:4000},opt||{}))}catch(e){return}cs.push(c);
+c.on('connect',function(){if(subs.length)c.subscribe(subs);for(var t in ret)c.publish(t,ret[t],{retain:true,qos:1});upd();if(!first){first=1;M.emit('connect')}});
+c.on('close',upd);c.on('offline',upd);c.on('error',function(){});
+c.on('message',function(t,m){var s=new TextDecoder().decode(m),id='';if(s.charCodeAt(0)===1){var j=s.indexOf('\u0001',1);id=s.slice(1,j);s=s.slice(j+1)}if(id){if(seen[id])return;seen[id]=Date.now()}M.emit('message',t,new TextEncoder().encode(s))})});
+setInterval(function(){var n=Date.now();for(var k in seen)if(n-seen[k]>120000)delete seen[k]},30000);return M};
+
+const DWBK=['wss://public:public@public.cloud.shiftr.io','wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+const H=decodeURIComponent(location.hash.slice(1)).split('|'),ROOM=(H[0]||'').replace(/[^a-z0-9]/g,''),TN=[H[1]||'الفريق الأول',H[2]||'الفريق الثاني'];
+const T='dwsb/'+ROOM+'/';
+let ME={id:'',t:-1,n:''},ST={st:'idle',w:-1,n:'',q:0,x:[]},sent=-1,C=null,on=0;
+try{ME.id=localStorage.getItem('dw-sjbid')||'';ME.t=+(localStorage.getItem('dw-sjbt-'+ROOM)??-1);ME.n=localStorage.getItem('dw-sjbn')||''}catch(e){}
+if(!ME.id){ME.id=Math.random().toString(36).slice(2,10);try{localStorage.setItem('dw-sjbid',ME.id)}catch(e){}}
+if(!(ME.t===0||ME.t===1))ME.t=-1;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const v=document.getElementById('v'),cn=document.getElementById('cn');
+function hello(){if(C&&on&&ME.t>=0)C.publish(T+'h',JSON.stringify({id:ME.id,t:ME.t,n:ME.n}))}
+function draw(){
+  cn.className='cn'+(on?' on':'');cn.textContent=!ROOM?'الرابط ناقص: صوّروا الباركود من الشاشة':on?'متصل بالشاشة ✓':'يتصل…';
+  if(ME.t<0){v.innerHTML=`<div style="display:grid;gap:14px;width:100%"><p class="msg" style="margin:0">أنت مع أي فريق؟</p><input id="nm" placeholder="اسمك (اختياري)" maxlength="16" value="${esc(ME.n)}"><div class="tm"><button class="t0" data-t="0">${esc(TN[0])}</button><button class="t1" data-t="1">${esc(TN[1])}</button></div></div>`;
+    v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{ME.n=(document.getElementById('nm').value||'').trim().slice(0,16);ME.t=+b.dataset.t;try{localStorage.setItem('dw-sjbt-'+ROOM,ME.t);localStorage.setItem('dw-sjbn',ME.n)}catch(e){}hello();draw()});return}
+  const mine=ST.st==='lock'&&ST.w===ME.t,out=(ST.x||[]).includes(ME.t),open=ST.st==='open'&&!out&&sent!==ST.q;
+  let m='';
+  if(ST.st==='open')m=out?'جاوبتوا غلط، الفرصة للفريق الثاني':sent===ST.q?'ضغطت! ننتظر الشاشة…':'الجرس مفتوح! اضغط بسرعة';
+  else if(ST.st==='lock')m=mine?`🔔 ${esc(TN[ST.w])} ضغطوا أول${ST.n?' ('+esc(ST.n)+')':''}! جاوبوا`:`${esc(TN[ST.w])} ضغطوا قبلكم`;
+  else if(ST.st==='done')m='انتهى السؤال';
+  else m='انتظروا السؤال الجاي';
+  v.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:16px"><span class="pill t${ME.t}">${esc(TN[ME.t])}${ME.n?' · '+esc(ME.n):''}</span>
+  <button id="bz" class="t${ME.t} ${mine?'me':''}" ${open?'':'disabled'}>🔔 اضغط<small>${open?'الحين!':'انتظر'}</small></button>
+  <p class="msg">${m}</p><p class="mut">أول واحد يضغط بعد ما يطلع السؤال ياخذه لفريقه</p><button class="lnk" id="chg">غيّر الفريق</button></div>`;
+  const b=document.getElementById('bz');b.addEventListener('pointerdown',press);
+  document.getElementById('chg').onclick=()=>{ME.t=-1;draw()};
+}
+function press(e){if(e)e.preventDefault();if(!(ST.st==='open'&&!(ST.x||[]).includes(ME.t)&&sent!==ST.q))return;sent=ST.q;try{navigator.vibrate&&navigator.vibrate(60)}catch(x){}
+  if(C)C.publish(T+'p',JSON.stringify({id:ME.id,t:ME.t,n:ME.n,q:ST.q,at:Date.now()}));draw()}
+function con(){if(!ROOM){draw();return}C=mqttMulti(DWBK);C.subscribe(T+'s');
+  C.on('connect',()=>{on=1;hello();draw()});C.on('close',()=>{on=C.connected?1:0;draw()});
+  C.on('message',(t,m)=>{if(t!==T+'s')return;try{const d=JSON.parse(new TextDecoder().decode(m));if(d&&typeof d==='object'){ST=Object.assign({st:'idle',w:-1,n:'',q:0,x:[]},d);if(d.tn)TN.splice(0,2,...d.tn);draw()}}catch(e){}})}
+setInterval(hello,5000);
+draw();
+(function go(){if(window.mqtt)return con();setTimeout(go,150)})();
+</script><script>/* لو تأخر الاتصال */(function(){var t0=Date.now();function bad(){var b=document.body&&document.body.innerText||'';return /يتصل|مو متصلة/.test(b)}
+function bar(){if(document.getElementById('dwwd'))return;var d=document.createElement('div');d.id='dwwd';d.style.cssText='position:fixed;left:10px;right:10px;bottom:12px;z-index:99999;background:#e0a526;color:#1d1412;border:3px solid #1d1412;border-radius:16px;padding:12px;font:800 17px Tajawal,system-ui,sans-serif;text-align:center;direction:rtl;box-shadow:0 8px 24px #0007';
+d.innerHTML='الاتصال متأخر شوي… تأكدوا إن صفحة الشاشة مفتوحة<br><button id="dwwdr" style="margin-top:8px;font:900 18px Tajawal,system-ui,sans-serif;padding:10px 18px;border-radius:12px;border:2px solid #1d1412;background:#1d1412;color:#f3ead8">🔄 حاول مرة ثانية</button><div style="font-weight:600;font-size:14px;margin-top:6px">إذا ما ضبط: بدّل بين الواي فاي وبيانات الجوال، أو العبوا «بنفس الشاشة»</div>';
+document.body.appendChild(d);document.getElementById('dwwdr').onclick=function(){location.reload()}}
+setInterval(function(){var e=document.getElementById('dwwd');if(bad()){if(Date.now()-t0>10000)bar()}else if(e)e.remove()},1000)})();</script></body></html>
