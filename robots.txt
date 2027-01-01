@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /judge.html
+Disallow: /jd.html
+Disallow: /player.html
+Disallow: /sjb.html
+Disallow: /night.html
+Disallow: /c.html
+Disallow: /j.html
+
+Sitemap: https://fareskh-sketch.github.io/diwaniya/sitemap.xml
