@@ -6291,7 +6291,9 @@ HOW.dk=[["🕵️","الفكرة","تطلع أربعة أشياء، ثلاثة �
 G2.push({k:'mz',n:'المزاد',d:'«أقدر أذكر 7 لاعبين!» زايدوا على بعض، واللي يرسي عليه يثبت كلامه بـ45 ثانية',g:'🔨'});GIL.mz='cards';
 R.mz=()=>{let st=G4S.mz;if(!st){st=G4S.mz={c:g4Next('mz',G4MZ),bid:0,by:-1,ph:'bid',got:0}}const B=st.bid;
   const body=st.ph==='bid'?`<p class="anqt" style="margin:6px 0">كم تقدرون تذكرون؟</p><div class="g4bid">${B?`<b>${B}</b><small>آخر مزايدة: <span class="c${st.by}">${T(st.by)}</span></small>`:'<small>ابدأوا المزاد</small>'}</div>
-    <div class="row">${[0,1].map(t=>`<button class="btn big t${t}" data-act="mzUp" data-t="${t}" ${st.by===t?'disabled':''}>${T(t)}: ${B+1} 🔨</button>`).join('')}</div>
+    ${(()=>{const nx=Math.max(B+1,st.nx||0);st.nx=nx;return `<div class="row" style="align-items:center;gap:8px"><button class="btn ghost" data-act="mzN" data-v="-1">−1</button><input id="mzin" type="number" inputmode="numeric" min="${B+1}" value="${nx}" style="width:5.5em;font-size:1.8em;text-align:center;font-weight:900;border:3px solid #1d1412;border-radius:12px;padding:.15em"><button class="btn ghost" data-act="mzN" data-v="1">+1</button><button class="btn ghost" data-act="mzN" data-v="5">+5</button></div>
+    <p class="small mut" style="margin:.2em 0">اكتب الرقم اللي قاله الفريق، واضغط على اسمه</p>
+    <div class="row">${[0,1].map(t=>`<button class="btn big t${t}" data-act="mzUp" data-t="${t}" ${st.by===t?'disabled':''}>🔨 ${T(t)} يقول ${nx}</button>`).join('')}</div>`})()}
     ${B?`<div class="row"><button class="btn go big" data-act="mzGo">قلّها! خلّ <span class="c${st.by}">${T(st.by)}</span> يثبتون ${B}</button></div>`:''}`
    :st.ph==='go'?`<p class="anqt" style="margin:6px 0"><span class="c${st.by}">${T(st.by)}</span> لازم يذكرون ${B}</p><div class="g4bid"><b>${st.got} / ${B}</b><small>الوقت: <span id="g4tm" class="g4tm">45</span> ثانية</small></div>
     <div class="row"><button class="btn ok big" data-act="mzOk">✓ صح (+1)</button><button class="btn ghost" data-act="mzEnd">خلص الوقت</button></div>`
@@ -6299,11 +6301,13 @@ R.mz=()=>{let st=G4S.mz;if(!st){st=G4S.mz={c:g4Next('mz',G4MZ),bid:0,by:-1,ph:'b
   app.innerHTML=hdr('المزاد')+bar('mz')+`<section class="qcard center anq"><p class="mut" style="margin:0">🔨 الفئة</p><div class="zbw" style="font-size:clamp(38px,6vw,80px)">${esc(st.c)}</div>${body}
   ${st.ph==='bid'?'<div class="row"><button class="btn ghost" data-act="g4N" data-k="mz">فئة ثانية</button></div>':''}</section>`;
   if(st.ph==='go'&&!g4T.end)g4Start(45,()=>A.mzEnd())};
-A.mzUp=d=>{const st=G4S.mz;st.bid++;st.by=+d.t;try{beep(600)}catch(e){}R.mz()};
+A.mzUp=d=>{const st=G4S.mz;const e=document.getElementById('mzin');let v=parseInt(e&&e.value,10);if(!(v>st.bid))v=Math.max(st.bid+1,st.nx||0);st.bid=Math.min(v,999);st.by=+d.t;st.nx=st.bid+1;try{beep(600)}catch(x){}R.mz()};
+A.mzN=d=>{const st=G4S.mz;const e=document.getElementById('mzin');let v=parseInt(e&&e.value,10)||st.nx||st.bid+1;v=Math.max(st.bid+1,v+(+d.v));st.nx=v;if(e)e.value=v;R.mz()};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='mzin'&&G4S.mz){const v=parseInt(e.target.value,10);if(v>0){G4S.mz.nx=v;document.querySelectorAll('[data-act=mzUp]').forEach(b=>{b.lastChild.textContent=b.lastChild.textContent.replace(/\d+$/,v)})}}});
 A.mzGo=()=>{const st=G4S.mz;st.ph='go';st.got=0;g4Stop();R.mz()};
 A.mzOk=()=>{const st=G4S.mz;if(st.ph!=='go')return;st.got++;try{beep(880)}catch(e){}if(st.got>=st.bid)A.mzEnd();else R.mz()};
 A.mzEnd=()=>{const st=G4S.mz;if(!st||st.ph!=='go')return;g4Stop();st.ph='end';sc('mz')[st.got>=st.bid?st.by:1-st.by]+=st.bid*20;R.mz()};
-HOW.mz=[["🔨","الفكرة","تطلع فئة، مثل «دول أفريقية». كل فريق يزايد: «نقدر نذكر 5»، الثاني «6»، وهكذا."],["🗣️","قلّها","إذا حسيتوا الفريق الثاني يبالغ، اضغطوا «قلّها». لازم يذكرون العدد اللي قالوه خلال 45 ثانية، والحكم يضغط ✓ مع كل جواب صح."],["🏆","النقاط","إذا ثبتوها ياخذون العدد ضرب عشرين. وإذا ما ثبتوها، النقاط تروح للفريق الثاني."]];
+HOW.mz=[["🔨","الفكرة","تطلع فئة، مثل «دول أفريقية». كل فريق يزايد: «نقدر نذكر 5»، الثاني «8»، وهكذا. اكتب الرقم اللي قالوه واضغط اسم الفريق."],["🗣️","قلّها","إذا حسيتوا الفريق الثاني يبالغ، اضغطوا «قلّها». لازم يذكرون العدد اللي قالوه خلال 45 ثانية، والحكم يضغط ✓ مع كل جواب صح."],["🏆","النقاط","إذا ثبتوها ياخذون العدد ضرب عشرين. وإذا ما ثبتوها، النقاط تروح للفريق الثاني."]];
 /* سلسلة الكلمات */
 G2.push({k:'cw',n:'سلسلة الكلمات',d:'كل واحد يقول كلمة تبدأ بآخر حرف من اللي قبله، وعندك 10 ثواني بس',g:'🔗'});GIL.cw='hex';
 R.cw=()=>{let st=G4S.cw;if(!st){st=G4S.cw={c:g4Next('cw',G4CW),t:Math.random()<.5?0:1,n:0,ph:'ready',lose:-1}}
