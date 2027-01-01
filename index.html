@@ -7118,6 +7118,7 @@ h1,h2,.g{font-family:Lalezar,sans-serif;font-weight:400;margin:0}.top{display:fl
 .cn{font-size:13px;padding:4px 10px;border-radius:99px;background:#2b3a4c}.cn.on{background:#2e9e4f}
 .sc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sc div{border:3px solid #f7efe2;border-radius:16px;padding:6px;text-align:center;font-family:Lalezar,sans-serif;font-size:22px}.sc .t0{background:#e5482f}.sc .t1{background:#3b6fe0}
 .q{background:#1f2c3b;border:3px solid #f7efe2;border-radius:18px;padding:12px;font-size:20px;font-weight:800;text-align:center;white-space:pre-wrap}
+.md{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}.md button{font-weight:800;font-size:16px;font-family:inherit;padding:10px;border-radius:14px;border:3px solid #1d1a16;background:#f7efe2;color:#1d1a16;opacity:.6}.md button.on{opacity:1;background:#e0a526}.a.off{border-color:#999}.a.off small{color:#6b5d50}
 .a{background:#f7efe2;color:#1d1a16;border-radius:18px;padding:12px;text-align:center;border:4px solid #2e9e4f}.a small{display:block;color:#2e9e4f;font-weight:800;font-size:14px}.a b{font-family:Lalezar,sans-serif;font-weight:400;font-size:30px;line-height:1.25;white-space:pre-wrap}
 .w{text-align:center;color:#ffc93c;font-weight:800;min-height:1.2em}
 .bs{display:flex;flex-wrap:wrap;gap:8px}.bs button{flex:1 1 30%;min-height:52px;border:2px solid #f7efe2;border-radius:14px;background:#2b3a4c;color:#fff;font:800 17px Tajawal,sans-serif;padding:8px}
@@ -7134,12 +7135,13 @@ const draw=()=>{const on=c.connected;let h='<div class="top"><span class="g">ا�
  h+='<h2 style="text-align:center">'+esc(S.g)+'</h2>';
  if(S.sc)h+='<div class="sc">'+S.sc.map((x,i)=>'<div class="t'+i+'">'+esc(x[0])+' '+esc(x[1])+'</div>').join('')+'</div>';
  if(S.q)h+='<div class="q">'+esc(S.q)+'</div>';
- if(S.a)h+='<div class="a"><small>الجواب (لك بس)</small><b>'+esc(S.a)+'</b></div>';
+ let RF=0;try{RF=localStorage.getItem('dw-jref')==='1'?1:0}catch(e){}h+='<div class="md"><button data-m="0" class="'+(RF?'':'on')+'">🎮 أنا ألعب</button><button data-m="1" class="'+(RF?'on':'')+'">🧑‍⚖️ أنا الحكم</button></div>';
+ if(S.a)h+=RF?'<div class="a"><small>الجواب (لك بس)</small><b>'+esc(S.a)+'</b></div>':'<div class="a off"><small>الأجوبة مخفية لأنك تلعب. إذا بتصير حكم اضغط «أنا الحكم»</small></div>';
  if(S.w)h+='<div class="w">'+esc(S.w)+'</div>';
  if(S.lk&&S.lk.length)h+='<div class="bs">'+S.lk.map(x=>'<a class="lk" href="'+esc(x[1])+'">'+esc(x[0])+'</a>').join('')+'</div>';
  h+='<div class="bs">'+(S.b||[]).map((x,i)=>'<button class="'+esc(x[1])+'" data-i="'+i+'" '+(x[2]?'disabled':'')+'>'+esc(x[0])+'</button>').join('')+'</div>';
  $('#app').innerHTML=h};
-document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||b.disabled||!S)return;c.publish(T+'c',JSON.stringify({ts:S.ts,i:+b.dataset.i}));if(navigator.vibrate)navigator.vibrate(30)});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){try{localStorage.setItem('dw-jref',m.dataset.m)}catch(x){}draw();return}const b=e.target.closest('[data-i]');if(!b||b.disabled||!S)return;c.publish(T+'c',JSON.stringify({ts:S.ts,i:+b.dataset.i}));if(navigator.vibrate)navigator.vibrate(30)});
 </`+`script></body></html>`;
 const live=()=>Date.now()-J.seen<12000;window.__jPage=jPage;
 const jConnect=()=>{if(J.c||J.on)return;J.on=1;const go=()=>{if(window.mqtt)return con();const s=document.createElement('script');s.src=MQ;s.onload=con;s.onerror=()=>{J.on=0;jUI()};document.head.appendChild(s)};
