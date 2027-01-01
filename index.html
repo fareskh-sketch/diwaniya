@@ -3937,8 +3937,8 @@ const G2=[
 {k:'hn',n:'اكشف التلميح',d:'تذكرة فيها 6 تلميحات، وكل ما فتحت وحدة تنقص نقاطك',g:'٧٠'},
 {k:'wr',n:'ورّط خويك',d:'تزايدون كم تقدرون تعدّدون، واللي يتورّط يعدّ في 30 ثانية',g:'+٣'},
 {k:'sf',n:'الشفرة',d:'نفس الكلمة للفريقين، تلميح بكلمة وحدة بالدور، وأول واحد يعرفها ياخذها',g:'شفرة'},
-{k:'os',n:'خمسة في دقيقة',d:'خمس كلمات تمثّلها أو تشرحها في 60 ثانية',g:'٥'},
-{k:'hd',n:'الجملة المخفية',d:'أسئلة مخفية أجوبتها تركّب مثل مشهور، وكل فريق له 3 أجراس',g:'…'},
+{k:'os',n:'خمس كلمات بدقيقة',d:'واحد يشوف 5 كلمات بجواله، ويمثّلها أو يشرحها لفريقه بدون ما يقولها. عندكم دقيقة وحدة تجيبون الخمس!',g:'٥'},
+{k:'hd',n:'ركّب المثل',d:'كل سؤال جوابه كلمة من مثل مشهور. مثال: «عاصمة إيطاليا؟» روما ← «كل الطرق تؤدي إلى روما». أول فريق يعرف المثل كامل يفوز.',g:'…'},
 {k:'tk',n:'التخاطر',d:'أنت معي ولا ضدي؟ الفريقين يلعبون بنفس الوقت',g:'معي'},
 {k:'wz',n:'وزّع القروش',d:'10 قروش توزّعها على 7 خيارات حسب ثقتك',g:'١٠'},
 {k:'rb',n:'نقرا بعض',d:'واحد يختار بالسر، وخويه يوزّع 4 مربعات على توقّعه',g:'٪'}
@@ -4055,11 +4055,11 @@ const osDraw=()=>{const o=OS;if(o.phone){$('#slots').innerHTML=o.five.map((_,i)=
   $('#oscard').innerHTML=`<div class="word sm">${esc(o.five[o.q[0]])}</div>`;
   $('#slots').innerHTML=o.five.map((w,i)=>`<span class="${o.done[i]?'ok':i===o.q[0]?'cur':''}">${o.done[i]?esc(w):i===o.q[0]?'؟':''}</span>`).join('')};
 R.os=()=>{stopT();OS=OS||{turn:0,ph:'ready',pool:shuffle(CHAR.concat(TABOO.map(x=>x[0]))),i:0};const o=OS;if(o.ph==='run')o.ph='ready';if(!o.seed)o.seed=rnd4();
-  app.innerHTML=hdr('خمسة في دقيقة')+cbar('os')+`<section class="qcard center">${o.ph==='ready'?`<p>دور</p><h3 class="name c${o.turn}">${T(o.turn)}</h3><p>اللي يمثّل يصوّر الباركود ويشوف الكلمات بجواله: 5 كلمات و60 ثانية. يمثّل أو يشرح بدون ما يقول الكلمة.</p>${qrBox('os-'+o.seed,'اللي يمثّل بس يصوّر','خمسة في دقيقة\n'+osFive(o.seed).map((w,i)=>(i+1)+') '+w).join('\n'))}<div class="row"><button class="btn go big" data-act="osGo" data-m="ph">ابدأ (الكلمات بالجوال)</button><button class="btn ghost" data-act="osGo" data-m="tv">بدون جوال</button></div>`
+  app.innerHTML=hdr('خمس كلمات بدقيقة')+cbar('os')+`<section class="qcard center">${o.ph==='ready'?`<p>دور</p><h3 class="name c${o.turn}">${T(o.turn)}</h3><p>اللي يمثّل يصوّر الباركود ويشوف الكلمات بجواله: 5 كلمات و60 ثانية. يمثّل أو يشرح بدون ما يقول الكلمة.</p>${qrBox('os-'+o.seed,'اللي يمثّل بس يصوّر','خمس كلمات بدقيقة\n'+osFive(o.seed).map((w,i)=>(i+1)+') '+w).join('\n'))}<div class="row"><button class="btn go big" data-act="osGo" data-m="ph">ابدأ (الكلمات بالجوال)</button><button class="btn ghost" data-act="osGo" data-m="tv">بدون جوال</button></div>`
   :`<h3>${o.got===5?'كاملة!':'خلص الوقت'}</h3><p><b class="c${o.turn}">${T(o.turn)}</b> جاب ${o.got} من 5</p><button class="btn go big" data-act="osNext">دور ${T(1-o.turn)}</button>`}</section>`};
 A.osGo=d=>{const o=OS;o.phone=d.m==='ph';o.five=osFive(o.seed);
   o.q=[0,1,2,3,4];o.done=[0,0,0,0,0];o.got=0;o.ph='run';
-  app.innerHTML=hdr('خمسة في دقيقة')+cbar('os')+`<section class="qcard center"><p class="who" style="margin:0"><span class="c${o.turn}">${T(o.turn)}</span> يمثّل</p><div class="clock" id="clk"></div><div class="slots" id="slots"></div>${o.phone?'<p class="mut">الكلمات على جوال اللي يمثّل</p>':'<div class="card" id="oscard"></div>'}
+  app.innerHTML=hdr('خمس كلمات بدقيقة')+cbar('os')+`<section class="qcard center"><p class="who" style="margin:0"><span class="c${o.turn}">${T(o.turn)}</span> يمثّل</p><div class="clock" id="clk"></div><div class="slots" id="slots"></div>${o.phone?'<p class="mut">الكلمات على جوال اللي يمثّل</p>':'<div class="card" id="oscard"></div>'}
   <div class="row"><button class="btn ok big" data-act="osOk">جابوها</button>${o.phone?'':'<button class="btn big" data-act="osSkip">أجّلها</button>'}</div></section>`;
   osDraw();timer(60,$('#clk'),()=>{o.ph='end';R.os()})};
 A.osOk=()=>{const o=OS;if(o.ph!=='run')return;o.done[o.q.shift()]=1;o.got++;sc('os')[o.turn]++;upBar('os');beep(880);if(!o.q.length||o.got>=5){stopT();o.ph='end';R.os();return}osDraw()};
@@ -4070,7 +4070,7 @@ A.osNext=()=>{OS.turn^=1;OS.ph='ready';OS.seed=rnd4();R.os()};
 let HD=null;
 const hdNew=()=>{HD.rn=(HD.rn||0)+1;Object.assign(HD,{p:HD.L[HD.i++%HD.L.length],n:1,sh:0,lock:-1,a:[3,3],done:0})};
 R.hd=()=>{stopT();HD=HD||{L:shuffle(HIDDEN),i:0};if(!HD.p)hdNew();const p=HD.p,pts=p.q.length-HD.n+1;
-  app.innerHTML=hdr('الجملة المخفية')+cbar('hd')+`<section class="qcard center"><p class="ctg">الراوند ${HD.rn} · مثل مشهور</p>
+  app.innerHTML=hdr('ركّب المثل')+cbar('hd')+`<section class="qcard center"><p class="ctg">الراوند ${HD.rn} · مثل مشهور</p><p class="small" style="opacity:.85;margin:.2em 0 .6em">كل سؤال جوابه كلمة من المثل، بالترتيب. افتحوا الأسئلة وحدة وحدة، واللي يعرف المثل كامل يضغط الجرس.</p>
   <ol class="clues">${p.q.map((c,i)=>i<HD.n||HD.done?`<li>${esc(c[0])}${HD.sh>i||HD.done?` ← <b class="c1">${esc(c[1])}</b>`:''}</li>`:`<li class="lock">سؤال مخفي</li>`).join('')}</ol>
   <div class="hints2">${[0,1].map(t=>`<div><b class="c${t}">${T(t)}</b><div class="small">${HD.a[t]?'الجرس مفتوح':'خلصت أجراسهم'} <span class="sq c${t}">${[0,1,2].map(i=>`<i class="${i<HD.a[t]?'f':''}"></i>`).join('')}</span></div></div>`).join('')}</div>
   ${HD.done?`<div class="ans">${esc(p.a)}</div><button class="btn go big" data-act="hdNext">الراوند الجاي</button>`
