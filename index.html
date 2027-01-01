@@ -682,8 +682,8 @@ input,select,textarea{font-size:16px;padding:10px 12px;border-radius:12px;border
 
 <div class="wrap">
 <div class="teams">
-<label>الفريق الأول<input id="t0" value="الصقور" maxlength="20"></label>
-<label>الفريق الثاني<input id="t1" value="النمور" maxlength="20"></label>
+<label>الفريق الأول<input id="t0" value="القهوة" maxlength="20"></label>
+<label>الفريق الثاني<input id="t1" value="الشاهي" maxlength="20"></label>
 </div>
 <div data-sec="sj"><div id="sjhero"></div></div>
 <div data-sec="tt"><button class="feat" data-act="open" data-k="tt"><span><h3>توب 10</h3><p>10 أجوبة مخفية، الأول بـ100 والعاشر بـ1000. فريق ضد فريق، كل دور 30 ثانية. تختارون لين 6 فئات (استبيان، كورة، سيارات، ألعاب فيديو…). المضيف يتحكم من الشاشة بالماوس، أو من جواله بالباركود.</p><span class="go2">ابدأ توب 10</span></span>
@@ -3633,7 +3633,7 @@ const GC=['var(--b)','var(--a)','var(--p)','#f6e6d6'];
 /* ---------- أدوات ---------- */
 const $=s=>document.querySelector(s);
 const app=$('#app');
-let S={teams:['الصقور','النمور'],sc:{},players:[],ph:null};
+let S={teams:['القهوة','الشاهي'],sc:{},players:[],ph:null};
 let cur=null,tick=null,ac=null;
 const A={},R={};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -6553,6 +6553,15 @@ A.mcN=()=>{MC=null;R.mc()};
 HOW.mc=[["⚽","الفكرة","تطلع أندية لاعب بالترتيب من أول نادي لعب فيه."],["🔎","اللعب","أول نادي يطلع، والفرق تخمّن بصوت عالي. ما عرفتوه؟ اكشفوا النادي اللي بعده."],["🏆","النقاط","من أول نادي 500، وكل نادي زيادة ينقص 100 (أقل شي 100)."]];
 window.__ANS=Object.assign(window.__ANS||{},{mc:()=>{if(!MC)return '';const q=MCQ[MC.i];return q?'اللاعب: '+q[0]+'\nأنديته: '+q[1].join(' ← '):''}});
 }catch(e){console.warn('g12',e)}
+
+/* fares 01-01: أسماء فرق جديدة + زر أسماء عشوائية */
+setTimeout(()=>{try{
+const TMP=[['القهوة','الشاهي'],['الكبسة','المندي'],['الذيابة','الأساطير'],['الشياب','العيال'],['الهوامير','الدواهي'],['الفزعة','الكفو'],['البر','البحر'],['الدلة','الفنجال'],['التمر','اللقيمات'],['الليل','النهار'],['الشمال','الجنوب'],['السهارى','النشامى'],['الحزم','العزم'],['الرعد','البرق'],['النجوم','الكواكب']];
+const tw=document.querySelector('#home .teams');if(!tw||tw.querySelector('.tmr'))return;
+const b=document.createElement('button');b.className='btn ghost tmr';b.dataset.act='tmRnd';b.textContent='↻ أسماء ثانية';tw.appendChild(b);
+const st=document.createElement('style');st.textContent='#home .teams{position:relative}#home .teams .tmr{grid-column:1/-1;justify-self:center;padding:.35em 1.1em;font-size:.9em;margin-top:.2em}';document.head.appendChild(st);
+let i=0;A.tmRnd=()=>{const c=S.teams.join('|');let n;do{n=TMP[Math.floor(Math.random()*TMP.length)]}while(n.join('|')===c);S.teams=n.slice();const a=document.getElementById('t0'),z=document.getElementById('t1');if(a)a.value=n[0];if(z)z.value=n[1];[a,z].forEach(x=>x&&x.dispatchEvent(new Event('input',{bubbles:true})))};
+}catch(e){console.warn('tmr',e)}},124);
 try{/* fares 01-01: شيل الرسّام المزيّف والصراحة أو الجرأة وعجلة الحظ */for(const k of ['fa','td','wh']){for(const L of [G,G2]){const i=L.findIndex(x=>x.k===k);if(i>=0)L.splice(i,1)}}}catch(e){console.warn('rmg',e)}
 try{/* fares 01-01: الرجوع يرجع لقائمة اللعبة مو الرئيسية */
 const BACKF={sf:()=>{if(SF&&SF.ph!=='peek'){SF.ph='peek';R.sf();return 1}},du:()=>{if(DU&&DU.ph!=='setup'){DU.ph='setup';R.du();return 1}},zq:()=>{if(ZQ&&ZQ.ph!=='setup'){ZQ.ph='setup';R.zq();return 1}},mfa:()=>{if(MA&&MA.ph!=='setup'){MA.ph='setup';R.mfa();return 1}}};

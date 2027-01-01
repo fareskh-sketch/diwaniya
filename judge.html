@@ -78,7 +78,7 @@ const curP=s=>{const a=(s.pl||[[],[]])[s.turn]||[];return a.length?a[((s.pi||[0,
 const who=s=>{const p=curP(s);return p?esc(p)+' ('+esc(s.teams[s.turn])+')':esc(s.teams[s.turn])};
 const addP=(s,p)=>{const n=curP(s);if(!n)return;s.pp=s.pp||{};s.pp[n]=(s.pp[n]||0)+p};
 const topP=s=>{const e=Object.entries(s.pp||{}).sort((a,b)=>b[1]-a[1]).slice(0,3);return e.length?'🏅 '+e.map(([n,v])=>esc(n)+' '+v).join(' · '):''};
-const fresh=(li,qi,keep)=>(markUsed(li),{cats:keep&&keep.cats||[],li,qi,open:[],by:{},turn:qi%2,ph:'ready',tEnd:0,rem:30,pen:keep?keep.pen:0,all:0,sc:keep?keep.sc:[0,0],rs:[0,0],teams:keep?keep.teams:[DWH[2]||'الصقور',DWH[3]||'النمور'],pl:keep&&keep.pl||PL,pi:keep&&keep.pi||[0,0],pp:keep&&keep.pp||{},now:0,fx:{k:'',n:keep?keep.fx.n:0,j:-1,p:0}});
+const fresh=(li,qi,keep)=>(markUsed(li),{cats:keep&&keep.cats||[],li,qi,open:[],by:{},turn:qi%2,ph:'ready',tEnd:0,rem:30,pen:keep?keep.pen:0,all:0,sc:keep?keep.sc:[0,0],rs:[0,0],teams:keep?keep.teams:[DWH[2]||'القهوة',DWH[3]||'الشاهي'],pl:keep&&keep.pl||PL,pi:keep&&keep.pi||[0,0],pp:keep&&keep.pp||{},now:0,fx:{k:'',n:keep?keep.fx.n:0,j:-1,p:0}});
 const L=()=>LISTS[S.li],AN=()=>L().L.slice(0,10),TURN=30;
 const pts=j=>(j+1)*100;const TR=()=>L().r&&L().L.length>=12?L().L.slice(10,12):[];const tp=j=>j===10?200:300;
 const send=()=>{S.now=Date.now();if(C&&C.connected)C.publish(T+'state',JSON.stringify(S),{retain:true,qos:1})};
@@ -116,7 +116,7 @@ const clk=()=>{const e=$('#clk');if(e){const v=left();e.textContent=v;e.classLis
 setInterval(()=>{if(!S)return;clk();if(S.ph==='play'&&Date.now()>=S.tEnd)A.time()},250);
 const chips=s=>`<div class="box"><label>اختاروا الفئة</label><div class="row cats">${['',...CATS].map(c=>`<button class="btn ${s.cat===c?'go':'gh'}" data-a="cat" data-c="${c}">${c||'الكل'} <small>${c?LISTS.filter(l=>l.c===c).length:LISTS.length}</small></button>`).join('')}</div></div>`;
 const CIC={'كورة':'⚽','استبيان':'📊','غريبة':'🤯','عامة':'💡','دين':'🕌'};
-const setupH=()=>{const N=i=>esc((S&&S.teams||[DWH[2]||'الصقور',DWH[3]||'النمور'])[i]);return `<div class="top"><b>الحكم · توب 10</b><span id="conn" class="conn"></span></div>
+const setupH=()=>{const N=i=>esc((S&&S.teams||[DWH[2]||'القهوة',DWH[3]||'الشاهي'])[i]);return `<div class="top"><b>الحكم · توب 10</b><span id="conn" class="conn"></span></div>
   <div class="box"><h1 style="margin:4px 0">لعبة جديدة</h1><p>${N(0)} ضد ${N(1)}</p><label>اختاروا الفئات اللي تبونها (وحدة أو أكثر)</label>
   <div class="cgrid">${CATS.map(c=>`<button class="cbox ${SEL.includes(c)?'on':''}" data-a="cat" data-c="${c}"><span>${CIC[c]||'🔟'}</span><b>${c}</b><small>${LISTS.filter(l=>l.c===c).length} سؤال</small></button>`).join('')}<button class="cbox ${SEL.length?'':'on'}" data-a="cat" data-c=""><span>🎲</span><b>كل شي</b><small>${LISTS.length} سؤال</small></button></div>
   <label>أسماء اللاعبين (كل اسم بسطر). كل واحد يجاوب بدوره: لاعب من ${N(0)} وبعده لاعب من ${N(1)}. تقدرون تخلونها فاضية.</label><div class="row"><textarea id="pl0" rows="4" placeholder="لاعبين ${N(0)}" style="flex:1;font:inherit;font-size:18px;padding:8px;border-radius:12px">${esc((PL[0]||[]).join('\n'))}</textarea><textarea id="pl1" rows="4" placeholder="لاعبين ${N(1)}" style="flex:1;font:inherit;font-size:18px;padding:8px;border-radius:12px">${esc((PL[1]||[]).join('\n'))}</textarea></div><div class="row"><button class="btn big go" data-a="go2">ابدأ اللعبة ▶</button></div></div>`};
