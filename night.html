@@ -21,6 +21,7 @@ input{width:100%;font:700 20px Tajawal,system-ui,sans-serif;padding:12px;border-
 .msg{font-size:19px;font-weight:800;margin:0;text-align:center}.mut{color:#6b5d50;font-size:15px;margin:0;text-align:center}
 .sc{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.sc span{color:#fff;font-weight:900;font-size:20px;padding:4px 14px;border-radius:10px;border:2px solid #1d1412}
 .ls{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.ls span{background:#efe3cb;border-radius:8px;padding:2px 8px;font-size:14px;font-weight:700}
+.zk{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;width:100%}.zk button{font:900 24px Tajawal,system-ui,sans-serif;padding:12px 0;border:3px solid #1d1412;border-radius:12px;background:#fffaf0;color:#1d1412;box-shadow:3px 3px 0 #1d1412}.zk button:disabled{opacity:.28;box-shadow:none}.zk.my button:not(:disabled){background:#e0a526}.me{background:#8c1c1f;color:#fff;border-radius:14px;padding:10px;width:100%;text-align:center;font-size:22px;font-weight:900}
 .lnk{background:none;border:0;color:#8c1c1f;font:800 16px Tajawal,system-ui,sans-serif;text-decoration:underline}
 #fr{position:fixed;inset:34px 0 0 0;width:100%;height:calc(100% - 34px);border:0;background:#f3ead8;display:none}
 #fb{position:fixed;top:0;left:0;right:0;height:34px;display:none;align-items:center;justify-content:space-between;padding:10px 12px 0;font-weight:800;font-size:14px;background:#1d1412;color:#f3ead8;z-index:6}
@@ -65,6 +66,14 @@ function draw(){
   cn.className='cn'+(on?' on':'');cn.textContent=!ROOM?'الرابط ناقص: صوّروا الباركود من الشاشة':on?'متصل بالشاشة ✓':'يتصل…';
   if(ME.t<0||!ME.n){v.innerHTML=`<div style="display:grid;gap:14px;width:100%"><p class="msg">تدخل مرة وحدة للسهرة كلها، وكل لعبة تحتاج جوال تنفتح عندك لحالها</p><input id="nm" placeholder="اسمك" maxlength="16" value="${esc(ME.n)}"><p class="mut">أنت مع أي فريق؟</p><div class="tm"><button class="t0" data-t="0">${esc(GO.tn[0])}</button><button class="t1" data-t="1">${esc(GO.tn[1])}</button></div><p class="mut" id="er"></p></div>`;
     v.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const n=(document.getElementById('nm').value||'').trim().slice(0,16);if(!n){document.getElementById('er').textContent='اكتب اسمك أول';return}ME.n=n;ME.t=+b.dataset.t;save();hello();route();draw()});return}
+  if(GO.zq&&GO.k==='zq'){const z=GO.zq,my=String(z.p||'').trim()===ME.n.trim(),L='ا ب ت ث ج ح خ د ذ ر ز س ش ص ض ط ظ ع غ ف ق ك ل م ن ه و ي'.split(' ');
+    if(my&&window.__zqT!==z.p+z.u.length){window.__zqT=z.p+z.u.length;try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}
+    v.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:12px;width:100%"><span class="pill t${ME.t}">${esc(ME.n)}</span>
+    <div class="card"><span class="mut">زنقة · الفئة</span><b>${esc(z.c||'')}</b></div>
+    ${my?'<div class="me">دورك! قل كلمتك واضغط أول حرف منها</div>':`<p class="msg">الدور على: ${esc(z.p||'')}</p>`}
+    <div class="zk${my?' my':''}">${L.map(l=>`<button data-l="${l}" ${!my||z.u.includes(l)?'disabled':''}>${l}</button>`).join('')}</div>
+    ${z.al&&!z.al.includes(ME.n)?'<p class="mut">طلعت من الجولة، تابع مع الشاشة</p>':''}</div>`;
+    v.querySelectorAll('.zk button').forEach(b=>b.onclick=()=>{if(b.disabled)return;b.disabled=true;v.querySelectorAll('.zk button').forEach(x=>x.disabled=true);try{C.publish(T+'h',JSON.stringify({id:ME.id,t:ME.t,n:ME.n,zq:b.dataset.l}))}catch(e){}});return}
   const w=GO.w||[0,0],L=GO.L||[];
   v.innerHTML=`<div style="display:flex;flex-direction:column;align-items:center;gap:14px;width:100%"><span class="pill t${ME.t}">${esc(GO.tn[ME.t])} · ${esc(ME.n)}</span>
   <div class="card"><span class="mut">الشاشة الحين</span><b>${GO.g?esc(GO.g):'الصفحة الرئيسية'}</b></div>
