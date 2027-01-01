@@ -6653,6 +6653,53 @@ A.fhN=()=>{const t=FH.t;FH={t:1-t,i:gNext('fh',FHQ),pk:-1};R.fh()};
 HOW.fh=[["⚽","الفكرة","سؤال كورة وجوابين. الفريق اللي عليه الدور يختار واحد."],["🏆","النقاط","الصح 100، وبعدها الدور على الفريق الثاني."]];
 window.__ANS=Object.assign(window.__ANS||{},{fp:()=>{if(!FP)return '';const q=FPQ[FP.i];return q?'اللاعب: '+q[0]:''},fh:()=>{if(!FH)return '';const q=FHQ[FH.i];return q?'الجواب: '+q[1+q[3]]+'\n'+q[4]:''}});
 }catch(e){console.warn('g12',e)}
+/* fares 01-02: «الستة اللي بسين جيم تكون توب تن»: لوحة ست فئات، كل خانة توب ١٠، والحكم من الباركود. توب 10 الأصلية ما تغيّرت */
+try{
+let _L=null;const LST=()=>_L||(_L=extLists().filter(t=>t.L.length>=10));
+const CATN={'كورة':'⚽','استبيان':'🗣️','دين':'🕌','جغرافيا':'🌍','عامة':'💡','سيارات':'🚗','ألعاب فيديو':'🎮','علوم':'🔬','غريبة':'🤯'};
+const CATS6=()=>Object.keys(CATN).filter(c=>LST().filter(t=>t.c===c).length>=2);
+G2.push({k:'tb6',n:'توب 10 · لوحة سين جيم',d:'ست فئات مثل سين جيم، كل خانة فيها عشر أجوبة. الحكم يضغط من جواله.',g:'🔟'});GIL.tb6='crowd';
+let T6=null;
+const pickQ=c=>{let u=[];try{u=JSON.parse(localStorage.getItem('dw-tb6u')||'[]')}catch(e){}let P=LST().map((t,i)=>i).filter(i=>LST()[i].c===c&&!u.includes(LST()[i].n));
+  if(P.length<2){u=u.filter(n=>!LST().some(t=>t.c===c&&t.n===n));P=LST().map((t,i)=>i).filter(i=>LST()[i].c===c)}
+  const out=shuffle(P).slice(0,2);u.push(...out.map(i=>LST()[i].n));try{localStorage.setItem('dw-tb6u',JSON.stringify(u.slice(-200)))}catch(e){}return out};
+const six=()=>shuffle(CATS6()).slice(0,6);
+const title=n=>n.replace(/^استبيان:\s*/,'');
+const done=()=>T6.cells.flat().every(c=>c.done);
+R.tb6=()=>{stopT();if(!T6)T6={ph:'setup',sel:six()};const S=T6;let h=hdr('توب 10 · لوحة سين جيم')+bar('tb6');
+  if(S.ph==='setup'){h+=`<section class="qcard center" style="max-width:900px"><p class="who">اختاروا ٦ فئات <b>(${S.sel.length}/6)</b></p><div class="ducats" data-emo>${CATS6().map(c=>`<button class="btn ${S.sel.includes(c)?'go':'ghost'}" data-act="tbC" data-c="${esc(c)}">${CATN[c]} ${esc(c)}</button>`).join('')}</div>
+    <div class="row"><button class="btn ghost" data-act="tbRand">اختاروا لي</button><button class="btn go big" data-act="tbStart" ${S.sel.length===6?'':'disabled'}>ابدأ</button></div>
+    <p class="small mut">الحكم يضغط «📱 ريموت بالجوال» فوق، ويصوّر الباركود، ويختار «أنا الحكم».</p></section>`}
+  else if(S.ph==='board'){const win=done();const s=sc('tb6');
+    h+=`<section class="qcard center" style="max-width:1200px">${win?`<div class="win">${s[0]===s[1]?'تعادل!':'فاز '+esc(T(s[0]>s[1]?0:1))+'!'}</div>`:`<p class="who">دور <b class="c${S.t}">${esc(T(S.t))}</b>: اختاروا خانة</p>`}
+    <div class="tbg" data-emo>${S.cats.map((c,x)=>`<div class="tbcol"><div class="tbh">${CATN[c]}<b>${esc(c)}</b></div>${S.cells[x].map((q,y)=>`<button class="tbq" data-act="tbQ" data-x="${x}" data-y="${y}" ${q.done?'disabled':''}>${q.done?'✓':'🔟 توب ١٠'}</button>`).join('')}</div>`).join('')}</div>
+    ${win?'<div class="row"><button class="btn go big" data-act="tbNew">لعبة جديدة</button></div>':''}</section>`}
+  else{const q=S.cells[S.x][S.y],t=LST()[q.li],rv=q.end||S.ph==='end';
+    h+=`<section class="qcard center" style="max-width:980px"><p class="mut" style="margin:0">${CATN[t.c]} ${esc(t.c)}</p><h3 class="tbt">${esc(title(t.n))}</h3>
+    ${q.end?`<p class="who">${q.got.length===10?'جبتوها كلها! 🎉':'خلص السؤال'}</p>`:`<div class="tbturn"><span>الدور على <b class="c${S.t}">${esc(T(S.t))}</b></span><span class="clock" id="clk"></span></div>`}
+    <ol class="tbl">${t.L.slice(0,10).map((a,i)=>{const g=q.got.find(z=>z.i===i);return `<li class="${g?'t'+g.t:rv?'miss':''}"><i>${i+1}</i><span>${g||rv?esc(a[0]):''}</span><b>${(i+1)*100}</b></li>`}).join('')}</ol>
+    <div class="row">${q.end?'<button class="btn go big" data-act="tbBoard">الرجوع للوحة</button>':'<button class="btn no big" data-act="tbX">✗ غلط</button><button class="btn ghost" data-act="tbEnd">اكشف الباقي وخلّص</button>'}</div></section>`}
+  app.innerHTML=h;
+  if(S.ph==='q'&&!S.cells[S.x][S.y].end)timer(60,$('#clk'),()=>A.tbX())};
+A.tbC=d=>{const s=T6.sel,i=s.indexOf(d.c);if(i>=0)s.splice(i,1);else if(s.length<6)s.push(d.c);R.tb6()};
+A.tbRand=()=>{T6.sel=six();R.tb6()};
+A.tbStart=()=>{const S=T6;if(S.sel.length!==6)return;sc('tb6')[0]=0;sc('tb6')[1]=0;S.cats=S.sel.slice();S.cells=S.cats.map(c=>pickQ(c).map(li=>({li,got:[],done:0,end:0})));S.t=0;S.ph='board';R.tb6()};
+A.tbQ=d=>{const S=T6,q=S.cells[+d.x][+d.y];if(q.done)return;S.x=+d.x;S.y=+d.y;S.ph='q';R.tb6()};
+const finish=q=>{q.end=1;q.done=1;stopT()};
+A.tbX=()=>{const S=T6;if(!S||S.ph!=='q'||S.cells[S.x][S.y].end)return;try{beep(300)}catch(e){}S.t^=1;R.tb6()};
+A.tbEnd=()=>{const S=T6;if(S.ph!=='q')return;finish(S.cells[S.x][S.y]);R.tb6()};
+A.tbBoard=()=>{const S=T6;S.ph='board';S.t^=1;R.tb6()};
+A.tbNew=()=>{T6=null;R.tb6()};
+window.__AL=Object.assign(window.__AL||{},{tb6:()=>{const S=T6;if(!S||S.ph!=='q')return null;const q=S.cells[S.x][S.y],t=LST()[q.li];
+  return {on:q.end?0:1,L:t.L.slice(0,10).map((a,i)=>[a[0],q.got.some(z=>z.i===i)?1:0,'',`${i+1}. ${a[0]} · ${(i+1)*100}`])}}});
+window.__ALT=Object.assign(window.__ALT||{},{tb6:n=>{const S=T6;if(!S||S.ph!=='q')return;const q=S.cells[S.x][S.y];if(q.end)return;const i=LST()[q.li].L.slice(0,10).findIndex(a=>a[0]===n);if(i<0)return;
+  const k=q.got.findIndex(z=>z.i===i);if(k>=0){sc('tb6')[q.got[k].t]-=(i+1)*100;q.got.splice(k,1);R.tb6();return}/* ضغطة غلط: ترجع */
+  q.got.push({i,t:S.t});sc('tb6')[S.t]+=(i+1)*100;try{beep(880)}catch(e){}S.t^=1;if(q.got.length>=10)finish(q);R.tb6()}});
+setTimeout(()=>{window.__BACKF&&(window.__BACKF.tb6=()=>{if(T6&&T6.ph==='q'){stopT();T6.ph='board';R.tb6();return 1}if(T6&&T6.ph==='board'){T6.ph='setup';R.tb6();return 1}})},300);
+{const o=A.open;A.open=d=>{if(d&&d.k==='tb6')T6=null;return o(d)}}
+HOW.tb6=[["🔟","الفكرة","ست فئات، وكل خانة سؤال له عشر أجوبة مرتبة. مثل سين جيم بس توب ١٠."],["📱","الحكم","واحد يصوّر باركود الريموت ويختار «أنا الحكم»، وتطلع له العشرة. كل جواب يضغطه ينكشف على الشاشة."],["🔁","اللعب","كل فريق يقول جواب وينتقل الدور، وإذا غلط أو خلص وقته (٦٠ ثانية) ينتقل الدور."],["🏆","النقاط","الأول ١٠٠ والعاشر ١٠٠٠. الأصعب نقاطه أكثر."]];
+document.head.insertAdjacentHTML('beforeend','<style id=tb6css>.tbg{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:10px 0}.tbcol{display:grid;gap:8px;align-content:start}.tbh{background:#8c1c1f;color:#fff;border:3px solid #1d1412;border-radius:14px;padding:8px 4px;font-size:22px;min-height:96px;display:grid;place-content:center}.tbh b{font-size:18px}.tbq{font:800 20px Tajawal,system-ui,sans-serif;padding:24px 4px;background:#e0a526;color:#1d1412;border:3px solid #1d1412;border-radius:14px;box-shadow:4px 4px 0 #1d1412;cursor:pointer}.tbq:disabled{opacity:.35;box-shadow:none}.tbt{font-size:clamp(24px,3.4vw,40px);margin:.2em 0}.tbturn{display:flex;gap:18px;justify-content:center;align-items:center;font-size:22px}.tbl{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;gap:6px 12px}.tbl li{display:grid;grid-template-columns:38px 1fr 58px;align-items:center;gap:8px;border:3px solid #1d1412;border-radius:12px;background:#fffaf0;color:#1d1412;min-height:46px;padding:2px 8px;font-weight:800;font-size:20px}.tbl li i{font-style:normal;font-weight:900;font-size:20px;opacity:.65}.tbl li b{font-size:15px;opacity:.65}.tbl li.t0{background:#c8102e;color:#fff}.tbl li.t1{background:#1f4e9e;color:#fff}.tbl li.miss{background:#d8ccb4}@media(max-width:700px){.tbg{grid-template-columns:repeat(3,1fr)}.tbl{grid-template-columns:1fr;grid-auto-flow:row}}</style>');
+}catch(e){console.warn('tb6',e)}
 
 /* fares 01-01: أسماء فرق جديدة + زر أسماء عشوائية */
 setTimeout(()=>{try{
@@ -7150,7 +7197,7 @@ const draw=()=>{const on=c.connected;let h='<div class="top"><span class="g">ا�
  if(S.q)h+='<div class="q">'+esc(S.q)+'</div>';
  let RF=0;try{RF=localStorage.getItem('dw-jref')==='1'?1:0}catch(e){}h+='<div class="md"><button data-m="0" class="'+(RF?'':'on')+'">🎮 أنا ألعب</button><button data-m="1" class="'+(RF?'on':'')+'">🧑‍⚖️ أنا الحكم</button></div>';
  if(S.mzb){const m=S.mzb;if(NK!==String(m.bid)){NK=String(m.bid);NV=''}h+='<div class="mz"><small>'+(m.bid?'آخر مزايدة: '+esc(m.bid)+' · '+esc(m.tn[m.by]):'اكتب الرقم واضغط اسم الفريق')+'</small><input id="mzv" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="'+esc(m.min)+'" value="'+esc(NV)+'">'+[0,1].map(t=>'<button class="t'+t+'" data-mzt="'+t+'" '+(m.by===t?'disabled':'')+'>'+esc(m.tn[t])+'</button>').join('')+'<em id="mze"></em></div>'}
- if(S.al&&RF){h+='<div class="al"><small>'+(S.al.on?'اضغط كل جواب يقولونه وينحسب لحاله':'الأجوبة مرتبة. الضغط يشتغل إذا بدأ الوقت')+'</small>';let g=null;S.al.L.forEach(x=>{if(x[2]!==g){g=x[2];if(g)h+='<i>'+esc(g)+'</i>'}h+='<button data-al="'+esc(x[0])+'" class="'+(x[1]?'on':'')+'" '+(S.al.on?'':'disabled')+'>'+(x[1]?'✓ ':'')+esc(x[0])+'</button>'});h+='</div>'}
+ if(S.al&&RF){h+='<div class="al"><small>'+(S.al.on?'اضغط كل جواب يقولونه وينحسب لحاله':'الأجوبة مرتبة. الضغط يشتغل إذا بدأ الوقت')+'</small>';let g=null;S.al.L.forEach(x=>{if(x[2]!==g){g=x[2];if(g)h+='<i>'+esc(g)+'</i>'}h+='<button data-al="'+esc(x[0])+'" class="'+(x[1]?'on':'')+'" '+(S.al.on?'':'disabled')+'>'+(x[1]?'✓ ':'')+esc(x[3]||x[0])+'</button>'});h+='</div>'}
  if(S.a&&!(S.al&&RF))h+=RF?'<div class="a"><small>الجواب (لك بس)</small><b>'+esc(S.a)+'</b></div>':'<div class="a off"><small>الأجوبة مخفية لأنك تلعب. إذا بتصير حكم اضغط «أنا الحكم»</small></div>';
  if(S.w)h+='<div class="w">'+esc(S.w)+'</div>';
  if(S.lk&&S.lk.length)h+='<div class="bs">'+S.lk.map(x=>'<a class="lk" href="'+esc(x[1])+'">'+esc(x[0])+'</a>').join('')+'</div>';
@@ -7962,7 +8009,7 @@ html body #esGames.esg:not(#esTop){grid-template-columns:repeat(6,1fr)!important
 </style>
 <script id="home2js">
 (()=>{
-const GRP={q:['em','sg','an','du','hn','hd','zb','sk','ml','hl2','nr','os','mc','fp','fh','rnd'],f:['tb','ch','td','fa','bm','rb','wh','jg','tq','rnd'],t:['sf','cn','dk','mz','wv','cw','zq','dq','rnd']};
+const GRP={q:['tb6','em','sg','an','du','hn','hd','zb','sk','ml','hl2','nr','os','mc','fp','fh','rnd'],f:['tb','ch','td','fa','bm','rb','wh','jg','tq','rnd'],t:['sf','cn','dk','mz','wv','cw','zq','dq','rnd']};
 const NM=[['all','كل ألعاب الشاشة'],['q','سؤال وجواب'],['f','ضحك وتمثيل'],['t','تفكير وحيلة']];
 let cur='all';try{cur=localStorage.getItem('dw-hmf')||'all'}catch(e){}
 const apply=()=>{document.querySelectorAll('#esGames .esc').forEach(e=>e.classList.toggle('hmx',cur!=='all'&&!(GRP[cur]||[]).includes(e.dataset.k)));document.querySelectorAll('.mkchips button').forEach(b=>b.classList.toggle('on',b.dataset.f===cur))};
